@@ -1374,7 +1374,7 @@ $
 $
 $"SU"(3)$变换能够互换同一不可约表示中的态，因此知道$H_8$的变换性质，就能得到这些粒子质量之间的关系。
 
-由群生成元构造、按八维表示第八分量变换的两个线性独立算符可取为
+由群生成元构造、按八维表示第八分量变换的两个线性独立算符只有两个
 $
   vb(I)^2-1/4 Y^2,quad Y
 $
@@ -1395,64 +1395,56 @@ $
 对于八重态，$N$、$Lambda$、$Sigma$和$Xi$分别代入$(I,Y)=(1/2,1),(0,0),(1,0),(1/2,-1)$，得到
 $
   m_N=m^((0))+delta m_1+1/2 delta m_2,
-  quad m_Lambda=m^((0)),
-$
-$
+  quad m_Lambda=m^((0))\
   m_Sigma=m^((0))+2delta m_2,
-  quad m_Xi=m^((0))-delta m_1+1/2 delta m_2.
+  quad m_Xi=m^((0))-delta m_1+1/2 delta m_2
 $
 消去三个参数后有
-$ (m_N+m_Xi)/2=(3m_Lambda+m_Sigma)/4. $
+$
+  (m_N+m_Xi)/2=(3m_Lambda+m_Sigma)/4
+$
 用各同位旋多重态的质量作比较，左右两侧约为1129 MeV和1135 MeV。原始八重态质量表和权图见前文，所有电荷态均列出。
 
 对于十重态，常略去可吸收入常数的项而简写为
-$ I(I+1)-1/4 Y^2 prop Y, $
-从而得到等间距关系
-$ m(I,Y)=m^((0))+delta m Y, $
 $
-  m_(Sigma^*)-m_Delta=m_(Xi^*)-m_(Sigma^*)=m_(Omega^-)-m_(Xi^*).
+  I(I+1)-1/4 Y^2 prop Y
+$
+从而得到等间距关系
+$
+  m(I,Y)=m^((0))+delta m Y
+$
+$
+  m_(Sigma^*)-m_Delta=m_(Xi^*)-m_(Sigma^*)=m_(Omega^-)-m_(Xi^*)
 $
 三个实验差值依次约为153 MeV、145 MeV、140 MeV。
-#block(breakable: false)[#note(subname: [十重态关系中的常数项])[
+#note(subname: [十重态关系中的常数项])[
   十重态满足$I=1+Y/2$，故准确的代数关系为
-  $ I(I+1)-Y^2/4=2+3Y/2. $
-  这里的$prop Y$省略了常数项。把$2delta m_2$吸收到$m^((0))$后，质量仍为$Y$的一次函数，等间距结论成立。
-]]
+  $
+    I(I+1)-Y^2/4=2+3/2Y
+  $
+  这里的$prop Y$省略了常数项。
+]
 
 === 介子质量分裂与中性态混合
 
 // 第95页全部六组矩阵元。
 介子与反介子处于同一个不可约表示，CPT不变要求其质量相等。在前述近似中，线性于$Y$的项不再保留，于是
-$ H_8=delta m(vb(I)^2-1/4 Y^2). $
-单态与八重态中的两个中性同位旋单态可以混合。相关矩阵元为
 $
-  bra(eta_1)H_("st")ket(eta_1)
-  =bra(eta_1)(H_0+H_8)ket(eta_1)
-  =bra(eta_1)H_0 ket(eta_1) equiv m_1,
+  H_8=delta m(vb(I)^2-1/4 Y^2)
 $
+单态与八重态中的*两个中性同位旋单态可以混合*。相关矩阵元为
 $
-  bra(alpha)H_("st")ket(eta_1)
-  =bra(alpha)H_8 ket(eta_1)=0,
-  quad alpha != eta_1,eta_8,
-$
-$
-  bra(eta_8)H_("st")ket(eta_8)
-  =bra(eta_8)(H_0+H_8)ket(eta_8)
-  =bra(eta_8)H_0 ket(eta_8) equiv m_8,
-$
-$
-  bra(alpha)H_("st")ket(eta_8)
-  =bra(alpha)H_8 ket(eta_8)=0,
-  quad alpha != eta_1,eta_8,
-$
-$
-  bra(eta_8)H_("st")ket(eta_1)
-  =bra(eta_8)H_8 ket(eta_1) equiv m_("mix"),
-$
-$
-  bra(alpha)H_("st")ket(beta) & =bra(alpha)(H_0+H_8)ket(beta) \
-                              & =bra(alpha)[m_8+delta m(vb(I)^2-Y^2/4)]ket(beta), \
-                              & quad alpha,beta != eta_1,eta_8.
+  bra(eta_1)H_("st")ket(eta_1) & =bra(eta_1)(H_0+H_8)ket(eta_1)
+                                 =bra(eta_1)H_0 ket(eta_1) equiv m_1 \
+  bra(alpha)H_("st")ket(eta_1) & =bra(alpha)H_8 ket(eta_1)=0,
+                                 quad alpha != eta_1,eta_8 \
+  bra(eta_8)H_("st")ket(eta_8) & =bra(eta_8)(H_0+H_8)ket(eta_8)
+                                 =bra(eta_8)H_0 ket(eta_8) equiv m_8 \
+  bra(alpha)H_("st")ket(eta_8) & =bra(alpha)H_8 ket(eta_8)=0,
+                                 quad alpha != eta_1,eta_8 \
+  bra(eta_8)H_("st")ket(eta_1) & =bra(eta_8)H_8 ket(eta_1) equiv m_("mix") \
+   bra(alpha)H_("st")ket(beta) & =bra(alpha)(H_0+H_8)ket(beta) \
+                               & =braket(alpha, [m_8+delta m(vb(I)^2-Y^2/4)], beta), quad alpha,beta != eta_1,eta_8
 $
 因此四个参数$m_8,m_1,m_("mix"),delta m$即可描述该介子非重态的质量平方矩阵。
 
@@ -1464,19 +1456,17 @@ $
     0, m_K^2=m_8+1/2 delta m, 0, 0;
     0, 0, m_8, m_("mix");
     0, 0, m_("mix"), m_1
-  ).
+  )
 $
 第一块有三个$pi$态，第二块有四个$K$态。把全部九个分量显式保留，可写成
 $
   cal(M)_P^2="diag"(m_pi^2 bold(1)_3,m_K^2 bold(1)_4,
-    mat(m_8, m_("mix"); m_("mix"), m_1)).
+    mat(m_8, m_("mix"); m_("mix"), m_1))
 $
 物理态与味基的关系是
 $
-  ket(eta)=cos theta_I ket(eta_8)+sin theta_I ket(eta_1),
-$
-$
-  ket(eta')=-sin theta_I ket(eta_8)+cos theta_I ket(eta_1).
+   ket(eta) & =cos theta_I ket(eta_8)+sin theta_I ket(eta_1) \
+  ket(eta') & =-sin theta_I ket(eta_8)+cos theta_I ket(eta_1)
 $
 由历史实验质量估计，可取$theta_I approx -11 degree$。
 
@@ -1488,69 +1478,65 @@ $
     0, m_(K^*)^2=m_8+1/2 delta m, 0, 0;
     0, 0, m_8, m_("mix");
     0, 0, m_("mix"), m_1
-  ),
+  )
 $
 $
-  ket(omega)=cos theta_V ket(omega_8)+sin theta_V ket(omega_1),
-$
-$
-  ket(phi)=-sin theta_V ket(omega_8)+cos theta_V ket(omega_1).
+  ket(omega) & =cos theta_V ket(omega_8)+sin theta_V ket(omega_1) \
+    ket(phi) & =-sin theta_V ket(omega_8)+cos theta_V ket(omega_1)
 $
 常见旧资料中的角度与味组成写作
 $
-  theta_V approx -35 degree,quad sin theta_V approx 1/sqrt(3),
+  theta_V approx -35 degree,quad sin theta_V approx 1/sqrt(3)
 $
 $
   omega ∼ 1/sqrt(2)(u overline(u)+d overline(d)),
-  quad phi ∼ s overline(s),
+  quad phi ∼ s overline(s)
 $
-称为*理想混合*。
+称为*理想混合*，$omega$不再有$s overline(s)$成分，$phi$只有$s overline(s)$成分。实验上，$phi$的衰变方式与理想混合相符。
 
-#block(breakable: false)[#note(subname: [质量参数和混合角约定])[
-  介子公式使用质量平方，所以这里$m_8,m_1,m_("mix"),delta m$的单位均为质量平方，两组介子各有自己的一套参数。上列$theta_V approx-35 degree$与$sin theta_V approx+1/sqrt(3)$在同一角度约定下不相容。使用上面明确写出的旋转和$omega_8,omega_1$味基，非奇异$omega$对应$sin theta_V=sqrt(2/3)$、$cos theta_V=1/sqrt(3)$，即$theta_V approx+54.7 degree$，此时$phi=-s overline(s)$，整体相位无物理影响。交换单态/八重态的书写次序或改变角定义，常见的理想角可写为$35.3 degree$。这三条表达采用了不配套的角度约定，不能直接混用。
-]]
+// #block(breakable: false)[#note(subname: [质量参数和混合角约定])[
+//   介子公式使用质量平方，所以这里$m_8,m_1,m_("mix"),delta m$的单位均为质量平方，两组介子各有自己的一套参数。上列$theta_V approx-35 degree$与$sin theta_V approx+1/sqrt(3)$在同一角度约定下不相容。使用上面明确写出的旋转和$omega_8,omega_1$味基，非奇异$omega$对应$sin theta_V=sqrt(2/3)$、$cos theta_V=1/sqrt(3)$，即$theta_V approx+54.7 degree$，此时$phi=-s overline(s)$，整体相位无物理影响。交换单态/八重态的书写次序或改变角定义，常见的理想角可写为$35.3 degree$。这三条表达采用了不配套的角度约定，不能直接混用。
+// ]]
 
 // 第98–100页。
 矢量介子的近似理想混合可以解释$phi$的衰变方式。相应分支比约为
 $
-  phi(1020)->cases(K^+K^-, K^0 overline(K)^0) quad "合计84%",
+  phi(1020) & ->cases(K^+K^-, K^0 overline(K)^0) quad "合计84%" \
+  phi(1020) & ->pi^+pi^-pi^0 quad "15%"
 $
-$
-  phi(1020)->pi^+pi^-pi^0 quad "15%".
-$
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p98-ozi.png", width: 87%),
-    caption: [夸克线图。$phi->K^+K^-$、$omega->3pi$可有连通夸克线，$phi->3pi$的断开夸克线构型受到OZI压低],
-  )
-]
+
+#figure(
+  image("pic/ch4/source-p98-ozi.png", width: 87%),
+  caption: [夸克线图。$phi->K^+K^-$、$omega->3pi$可有连通夸克线，$phi->3pi$的断开夸克线构型受到OZI压低],
+)
+
 
 === 更多味与更大的分类群
 
 随着更多夸克的发现，轻味三夸克扩展为$u,d,s+c+b+dots$，味空间的分类群也扩展为
-$ "SU"(3)->"SU"(4)->"SU"(5)->dots. $
+$
+  "SU"(3)->"SU"(4)->"SU"(5)->dots
+$
 对称性破缺越来越严重，但这种分类仍能为强子组织提供重要信息。
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p100-multiplets.png", width: 100%),
-    caption: [加入粲味后的介子和重子多重态原图，含双粲和三粲重子位置。图中双粲部分的红圈属图中的强调标记],
-  )
-]
-延伸阅读：“双粲重子的发现”，DOI：10.1360/TB-2024-0123。
+
+#figure(
+  image("pic/ch4/source-p100-multiplets.png", width: 100%),
+  caption: [加入粲味后的介子和重子多重态原图，含双粲和三粲重子位置。],
+)
+
+// 延伸阅读：“双粲重子的发现”，DOI：10.1360/TB-2024-0123。
 
 == 粲素
 
 === 第四种夸克与GIM机制
 
 // 第101页重复目录，第102页。
-1964年，Gell-Mann的三夸克图像以$u,d,s$对应$e,mu,nu$三种轻子。1962年已经发现$nu_mu$，轻子数目因而需要区分电子中微子和μ中微子。同在1964年，Glashow与Bjorken提出除三个夸克外还有第四种夸克，与$e,nu_e,mu,nu_mu$四种轻子相对应。
+1964年，Gell-Mann的三夸克图像以$u,d,s$对应$e,mu,nu$三种轻子。1962年已经发现$nu_mu$，轻子数目因而需要区分电子中微子和$μ$中微子。同在1964年，Glashow与Bjorken提出除三个夸克外还有第四种夸克，与$e,nu_e,mu,nu_mu$四种轻子相对应。
 
-1970年，Glashow、Iliopoulos与Maiani提出GIM机制，解释不同夸克味之间中性流弱过程的压低。相应历史PDG分支比为
+1970年，Glashow、Iliopoulos与Maiani提出GIM机制，解释不同夸克味之间*中性流弱过程的压低*。相应历史PDG分支比为
 $
-  "BR"(K^+->pi^+nu overline(nu))=(1.5_(-0.9)^(+1.3))times 10^(-10),
-$
-$
-  "BR"(K^+->pi^0e^+nu_e)=(4.98 plus.minus 0.07)times 10^(-2).
+  "BR"(K^+->pi^+nu overline(nu)) & =(1.5_(-0.9)^(+1.3))times 10^(-10) \
+          "BR"(K^+->pi^0e^+nu_e) & =(4.98 plus.minus 0.07)times 10^(-2)
 $
 GIM机制引入第四种夸克，称为charm（粲），电荷$+2/3$。定义粲数$C$，$c$夸克有$C=+1$，反$c$夸克有$C=-1$。
 
@@ -1558,64 +1544,45 @@ GIM机制引入第四种夸克，称为charm（粲），电荷$+2/3$。定义粲
 
 // 第103–106页。
 1974年，丁肇中在BNL的AGS上建造谱仪，研究具有光子量子数$J^(P C)=1^(--)$的粒子。该装置最初并非专为寻找粲夸克设计。把这种粒子记作$J$，经下列过程寻找其正负电子衰变，
-$ p+"Be"->J+X,quad J->e^++e^-. $
+$
+  p+"Be"->J+X,quad J->e^++e^-
+$
 谱仪须同时探测两个电荷相反的粒子，尽可能扣除介子本底，并精确测量其动量。$J$在$e^+e^-$不变质量分布中形成尖峰。按该装置的角度约定，有
 $
-  m(e^+e^-)=sqrt(2m_e^2+2E_1E_2-2p_1p_2 cos(theta_1+theta_2)).
+  m(e^+e^-)=sqrt(2m_e^2+2E_1E_2-2p_1p_2 cos(theta_1+theta_2))
 $
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p103-1.png", width: 94%),
-    caption: [BNL双臂谱仪原图，标出靶、磁铁、Cherenkov计数器、径迹室和量能器],
-  )
-]
+
+#figure(
+  image("pic/ch4/source-p103-1.png", width: 94%),
+  caption: [BNL双臂谱仪原图，标出靶、磁铁、Cherenkov计数器、径迹室和量能器],
+)
+
 
 实验在正负电子不变质量分布中发现非常窄的峰，初期结果为
-$ m_J=3100 "MeV",quad Gamma_J<5 "MeV". $
-#block(breakable: false)[
-  #figure(image("pic/ch4/source-p104-1.jpeg", width: 64%), caption: [BNL观察到的$e^+e^-$不变质量峰原图])
-]
-相关史料见2024年10月20日IHEP举办的“J粒子发现50周年研讨会”。#footnote[#link("https://news.cyol.com/gb/live/articles/lives/content_qbKa42ipWd.html")[J粒子发现50周年研讨会，2024年10月20日]。]
+$
+  m_J=3100 "MeV",quad Gamma_J<5 "MeV"
+$
+
+#figure(image("pic/ch4/source-p104-1.jpeg", width: 64%), caption: [BNL观察到的$e^+e^-$不变质量峰原图])
+
+// 相关史料见2024年10月20日IHEP举办的“J粒子发现50周年研讨会”。#footnote[#link("https://news.cyol.com/gb/live/articles/lives/content_qbKa42ipWd.html")[J粒子发现50周年研讨会，2024年10月20日]。]
 
 几乎同时，SLAC的正负电子对撞机SPEAR也发现该态。SPEAR最大能量8 GeV，在最高能量运行一段时间后，回到约3 GeV。调节束流能量时，在3.1 GeV附近的下列截面中发现尖峰，把粒子称为$psi$，
 $
   e^++e^-->psi->e^++e^-,
-  quad e^++e^-->psi->mu^++mu^-,
+  e^++e^-->psi->mu^++mu^-,
+  e^++e^-->psi->"hadrons"
 $
-$ e^++e^-->psi->"hadrons". $
 这一发现被称为“November revolution”，丁肇中和B. Richter获1976年Nobel物理学奖。
-#block(breakable: false)[
-  #figure(
-    grid(
-      columns: (1fr, 1fr),
-      gutter: 2em,
-      align(center)[#image("pic/ch4/source-p105-1.jpeg", width: 76%)\ 丁肇中],
-      align(center)[#image("pic/ch4/source-p105-2.jpeg", width: 48%)\ B. Richter],
-    ),
-    caption: [丁肇中与B. Richter],
-  )
-]
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p105-cross-sections.png", width: 55%),
-    caption: [SPEAR在强子、$mu^+mu^-$、$e^+e^-$三种末态中观察到的共振峰],
-  )
-]
-#block(breakable: false)[
-  #figure(image("pic/ch4/source-p105-7.jpeg", width: 37%), caption: [$psi'->J slash psi pi^+pi^-$衰变事例])
-]
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p106-1.jpeg", width: 100%),
-    caption: [BNL发现论文原图，Experimental Observation of a Heavy Particle J，1974年11月12日收稿],
-  )
-]
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p106-2.jpeg", width: 100%),
-    caption: [SLAC发现论文原图，Discovery of a Narrow Resonance in $e^+e^-$ Annihilation，1974年11月13日收稿],
-  )
-]
+
+#figure(
+  image("pic/ch4/source-p105-cross-sections.png", width: 55%),
+  caption: [SPEAR在强子、$mu^+mu^-$、$e^+e^-$三种末态中观察到的共振峰],
+)
+
+
+#figure(image("pic/ch4/source-p105-7.jpeg", width: 37%), caption: [$psi'->J slash psi pi^+pi^-$衰变事例])
+
 
 === 量子数的确认与窄宽度测量
 
@@ -1623,133 +1590,132 @@ $ e^++e^-->psi->"hadrons". $
 $J slash psi$衰变到正负电子，且可在正负电子碰撞中直接产生，这提示它有光子的量子数$J^(P C)=1^(--)$。但仍须排除衰变过程宇称不守恒、粒子具有$J^P=1^+$的可能。
 
 考虑连续谱过程
-$ e^++e^-->gamma->mu^++mu^- $
+$
+  e^++e^- ->gamma->mu^++mu^-
+$
 及共振峰附近的
-$ e^++e^-->J slash psi->mu^++mu^-. $
+$
+  e^++e^- ->J slash psi->mu^++mu^-
+$
 若$J slash psi$具有光子量子数，两过程的跃迁振幅便会干涉。与数据的比较显示存在干涉，支持$J slash psi$具有光子量子数。
-#block(breakable: false)[
-  #figure(image("pic/ch4/source-p107-1.jpeg", width: 54%), caption: [共振区截面与干涉线形的比较原图])
-]
+
+#figure(image("pic/ch4/source-p107-1.jpeg", width: 54%), caption: [共振区截面与干涉线形的比较原图])
+
 
 在强子末态中考察
-$ e^++e^-->n pi. $
-仅$n=3,5$时有$J slash psi$共振峰，$n=2,4$时没有。这说明其强子衰变过程保留$G$宇称，属于强衰变。另外，$J slash psi->rho^0pi^0$与$J slash psi->rho^+pi^-$分支比相同，得到$I=0$。
+$
+  e^++e^- ->n pi
+$
+仅$n=3,5$时有$J slash psi$共振峰，$n=2,4$时没有。这说明其强子衰变过程保留$G$宇称，属于*强衰变*。另外，$J slash psi->rho^0pi^0$与$J slash psi->rho^+pi^-$分支比相同，得到$I=0$。
 
 发现$J slash psi$之后，SPEAR继续扫描其它能量，十天后发现$psi'$，量子数仍与光子相同。意大利ADONE电子对撞机把能量从3 GeV提高到3.1 GeV后，也观测到$J slash psi$共振峰。
 
 SLAC的历史质量与宽度测量值为
 $
-  m(psi)=3097 "MeV",quad Gamma(psi)=91 "keV",
-$
-$
-  m(psi')=3686 "MeV",quad Gamma(psi')=281 "keV".
+  m(psi)=3097 "MeV",quad Gamma(psi)=91 "keV"\
+  m(psi')=3686 "MeV",quad Gamma(psi')=281 "keV"
 $
 这两个态的宽度远小于实验分辨率。共振截面写作
 $
-  sigma(E)=3pi/E^2 (Gamma_e Gamma_f)/((E-M_R)^2+(Gamma/2)^2),
+  sigma(E)=(3pi)/E^2 (Gamma_e Gamma_f)/((E-M_R)^2+(Gamma/2)^2)
 $
 其积分为
 $
-  integral sigma(E)dif E=6pi^2/M^2 (Gamma_e Gamma_f)/Gamma.
+  integral sigma(E) dd(E)=(6pi^2)/M^2 (Gamma_e Gamma_f)/Gamma
 $
 积分截面不依赖于仪器能量分辨率，结合分支比可以确定总宽度。
-#block(
-  breakable: false,
-)[#note[窄共振近似下把缓慢变化的$E^(-2)$在峰附近取为$M^(-2)$，再用$integral_(-infinity)^infinity dif x/(x^2+a^2)=pi/a$，即可从前一式得到后一式。实验展宽会改变峰高与线形，但归一化展宽卷积保留峰面积。]]
+#note[窄共振近似下把缓慢变化的$E^(-2)$在峰附近取为$M^(-2)$，再用$integral_(-infinity)^infinity dif x/(x^2+a^2)=pi/a$，即可从前一式得到后一式。实验展宽会改变峰高与线形，但归一化展宽卷积保留峰面积。]
 
 === 粲偶素与开粲介子
 
 // 第110–113页。
-$J slash psi$和$psi'$极窄的宽度说明它们是一类不同的强子态，称为粲偶素（charmonium）或hidden charm，由$c overline(c)$组成。两态轨道角动量为零，$J slash psi$处于$1S$态，$psi'$处于$2S$态。
+$J slash psi$和$psi'$极窄的宽度说明它们是一类不同的强子态，称为*粲偶素*（charmonium）或hidden charm，由$c overline(c)$组成。两态轨道角动量为零，$J slash psi$处于$1S$态，$psi'$处于$2S$态。
 
 为理解这些态的宽度，1976年SPEAR继续寻找含粲夸克的赝标介子，研究
 $
-  e^++e^-->D^0+overline(D)^0+X,
-  quad e^++e^-->D^++D^-+X.
+  e^++e^- ->D^0+overline(D)^0+X,
+  quad e^++e^- ->D^++D^-+X
 $
 首先找到
-$ D^0->K^-pi^+,quad overline(D)^0->K^+pi^-, $
+$
+  D^0->K^-pi^+,quad overline(D)^0->K^+pi^-
+$
 质量1865 MeV，宽度小于实验分辨率。很快又找到带电$D$介子，早期质量估计为1875 MeV，反应道为
-$ D^+->K^-pi^+pi^+,quad D^-->K^+pi^-pi^-. $
+$
+  D^+->K^-pi^+pi^+,quad D^- ->K^+pi^-pi^-
+$
 作为对照，当时未见的反应道为
-$ D^+->K^+pi^+pi^-,quad D^-->K^-pi^+pi^-. $
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p111-1.jpeg", width: 90%),
-    caption: [带电$D$介子信号道与对照反应道的$K pi pi$质量谱],
-  )
-]
+$
+  D^+->K^+pi^+pi^-,quad D^- ->K^-pi^+pi^-
+$
+
+#figure(
+  image("pic/ch4/source-p111-1.jpeg", width: 90%),
+  caption: [带电$D$介子信号道与对照反应道的$K pi pi$质量谱],
+)
 
 $J slash psi$和$psi'$的质量均低于$D overline(D)$阈值，强衰变只能经OZI压低的湮灭道进行，因而宽度很窄。这与前述$phi$衰变的夸克线图可作类比。SLAC又发现$psi''$，早期分类曾把它标为$3S$态，其测量值为
-$ m(psi'')=3770 "MeV",quad Gamma(psi'')=24 "MeV". $
+$
+  m(psi'')=3770 "MeV",quad Gamma(psi'')=24 "MeV"
+$
 相应夸克线结构与前面的OZI图相同。超过开粲阈值后，$D overline(D)$强衰变道开放，宽度明显增大。
 #block(breakable: false)[#note(
-  subname: [第112页的谱学指认],
+  subname: [],
 )[“$3S$”是这里保留的早期分类，$psi(3770)$通常指认为主要由$1^3D_1$组成的粲偶素态。#footnote[CLEO，#link("https://arxiv.org/abs/hep-ex/0605070")[Observation of $psi(3770)->gamma chi_(c 0)$]，Phys. Rev. D 74 (2006) 031106。]]]
 
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p113-1.jpeg", width: 100%),
-    caption: [最低质量隐粲与开粲介子的完整原表，包括$J slash psi,psi',psi'',eta_c,D^+,D^0,D_s^+$的夸克组成、质量、宽度或寿命、量子数和主要衰变。表中数值为历史参数],
-  )
-]
-#block(
-  breakable: false,
-)[#note[本节正文先后出现$D^+$质量1875 MeV与表中1869 MeV、$J slash psi$宽度91 keV与表中93 keV，分别对应不同历史资料。它们来自不同表述或资料版本，使用数值计算时应选取同一参数来源。]]
+#figure(
+  image("pic/ch4/source-p113-1.jpeg", width: 100%),
+  caption: [最低质量隐粲与开粲介子的完整原表，包括$J slash psi,psi',psi'',eta_c,D^+,D^0,D_s^+$的夸克组成、质量、宽度或寿命、量子数和主要衰变],
+)
 
 == 第三代夸克
 
 === 第三代的量子数
 
 // 第114页。
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p114-1.jpeg", width: 91%),
-    caption: [三代轻子与夸克，原图保留各代质量的历史近似值和电荷],
-  )
-]
-#block(breakable: false)[
-  #figure(image("pic/ch4/source-p114-2.jpeg", width: 31%), caption: [“Who ordered THAT?!”示意图])
-]
-$b$夸克的bottomness为$B=-1$，反$b$为$B=+1$。$t$夸克的topness为$T=+1$，反$t$为$T=-1$。这里的$B$是底味量子数，须与重子数区分。$B$和$T$在强相互作用、电磁相互作用中守恒。
+
+#figure(
+  image("pic/ch4/source-p114-1.jpeg", width: 91%),
+  caption: [三代轻子与夸克，原图保留各代质量的历史近似值和电荷],
+)
+
+反$b$为$B=+1$。$t$夸克的topness为$T=+1$，反$t$为$T=-1$。这里的$B$是底味量子数，须与重子数区分。$B$和$T$在强相互作用、电磁相互作用中守恒。
 
 === $b$夸克强子的发现
 
 // 第115–117页。
 1977年L. Lederman团队在Fermilab以400 GeV质子束研究
-$ p+("Cu","Pt")->mu^++mu^-+X. $
-为扣除大量强子本底，实验使用仅允许μ子穿过的强子过滤器，这同时降低了动量分辨率。$mu^+mu^-$不变质量中出现三个峰，称为$Upsilon$（Upsilon）。
-#block(breakable: false)[
-  #figure(image("pic/ch4/source-p115-1.jpeg", width: 81%), caption: [$Upsilon$发现时的μ子对不变质量分布和三峰结构原图])
-]
+$
+  p+("Cu","Pt")->mu^++mu^-+X
+$
+为扣除大量强子本底，实验使用仅允许$μ$子穿过的强子过滤器，这同时降低了动量分辨率。$mu^+mu^-$不变质量中出现三个峰，称为$Upsilon$（Upsilon）。
+
+#figure(image("pic/ch4/source-p115-1.jpeg", width: 81%), caption: [$Upsilon$发现时的$μ$子对不变质量分布和三峰结构])
+
 
 DESY和Cornell的正负电子对撞机随后更精确测量了$Upsilon$性质。历史测量值为
 $
-  m(Upsilon(1^3 S_1))=9460 "MeV",quad Gamma(Upsilon(1^3 S_1))=53 "keV",
-$
-$
-  m(Upsilon(2^3 S_1))=10023 "MeV",quad Gamma(Upsilon(2^3 S_1))=43 "keV",
-$
-$
-  m(Upsilon(3^3 S_1))=10352 "MeV",quad Gamma(Upsilon(3^3 S_1))=26 "keV".
+  m(Upsilon(1^3 S_1))=9460 "MeV",quad Gamma(Upsilon(1^3 S_1))=53 "keV"\
+  m(Upsilon(2^3 S_1))=10023 "MeV",quad Gamma(Upsilon(2^3 S_1))=43 "keV"\
+  m(Upsilon(3^3 S_1))=10352 "MeV",quad Gamma(Upsilon(3^3 S_1))=26 "keV"
 $
 这些态具有光子量子数$J^(P C)=1^(--)$，且$I=0$。它们与粲偶素类似，称为底偶素（bottomonium）。窄宽度的原因与低于开味阈值的粲偶素相同。
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p116-1.jpeg", width: 56%),
-    caption: [CLEO在CESR测得的强子截面，显示$Upsilon(1S),Upsilon(2S),Upsilon(3S)$三个态，原图注引Andrews等（1980）],
-  )
-]
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p117-1.jpeg", width: 100%),
-    caption: [隐底与开底强子的完整原始数据表，包括$Upsilon(1S)$至$Upsilon(4S)$、$B^+,B^0,B_s^0,B_c^+$],
-  )
-]
+
+#figure(
+  image("pic/ch4/source-p116-1.jpeg", width: 56%),
+  caption: [CLEO在CESR测得的强子截面，显示$Upsilon(1S),Upsilon(2S),Upsilon(3S)$三个态],
+)
+
+
+#figure(
+  image("pic/ch4/source-p117-1.jpeg", width: 100%),
+  caption: [隐底与开底强子的完整原始数据表，包括$Upsilon(1S)$至$Upsilon(4S)$、$B^+,B^0,B_s^0,B_c^+$],
+)
+
 $B$介子的寿命比$D$介子还长。
-#block(
-  breakable: false,
-)[#note[第116页正文与第117页表中的部分$Upsilon$宽度和$3S$质量不同，均保留原始数值。部分旧资料把1977年装置误记为“Fermilab Tevatron”；实验史记录表明E288使用400 GeV Main Ring质子束。1995年顶夸克发现数据的质心能量为1.8 TeV，下文约2 TeV是近似表述。#footnote[Fermilab，#link("https://history.fnal.gov/historical/experiments/exp_discover.html")[Discoveries at Fermilab]。]]]
+// #block(
+//   breakable: false,
+// )[#note[第116页正文与第117页表中的部分$Upsilon$宽度和$3S$质量不同，均保留原始数值。部分旧资料把1977年装置误记为“Fermilab Tevatron”；实验史记录表明E288使用400 GeV Main Ring质子束。1995年顶夸克发现数据的质心能量为1.8 TeV，下文约2 TeV是近似表述。#footnote[Fermilab，#link("https://history.fnal.gov/historical/experiments/exp_discover.html")[Discoveries at Fermilab]。]]]
 
 === $t$夸克的发现
 
@@ -1758,52 +1724,46 @@ $B$介子的寿命比$D$介子还长。
 
 产生和衰变链为
 $
-  p+overline(p)->t+overline(t)+X,
+  p+overline(p)->t+overline(t)+X\
+  t->W^++b->W^++"jet"(b)\
+  overline(t)->W^-+overline(b)->W^-+"jet"(overline(b))\
+  W->e nu_e quad (mu nu_mu)\
+  W->q overline(q)'->"jet"+"jet"
 $
-$
-  t->W^++b->W^++"jet"(b),
-$
-$
-  overline(t)->W^-+overline(b)->W^-+"jet"(overline(b)),
-$
-$
-  W->e nu_e quad (mu nu_mu),
-  quad W->q overline(q)'->"jet"+"jet".
-$
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p118-1.jpeg", width: 51%),
-    caption: [半轻子$t overline(t)$事例的衰变拓扑，含两个$b$喷注、两个轻味喷注、正电子和中微子],
-  )
-]
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p119-1.jpeg", width: 91%),
-    caption: [CDF典型顶夸克事例原图，左为喷注、电子和缺失动量，右为$b$候选次级顶点的放大图],
-  )
-]
+
+#figure(
+  image("pic/ch4/source-p118-1.jpeg", width: 51%),
+  caption: [半轻子$t overline(t)$事例的衰变拓扑，含两个$b$喷注、两个轻味喷注、正电子和中微子],
+)
+
+
+#figure(
+  image("pic/ch4/source-p119-1.jpeg", width: 91%),
+  caption: [CDF典型顶夸克事例原图，左为喷注、电子和缺失动量，右为$b$候选次级顶点的放大图],
+)
+
 质量测量结果为
-$ m_t=174.2 plus.minus 3.3 "GeV". $
+$
+  m_t=174.2 plus.minus 3.3 "GeV"
+$
 
 === $t overline(t)$阈值附近的准束缚结构
 
 // 第120页，必须保留原图时点。
 2025年7月EPS-HEP会议上，A. Hoecker报告了$t overline(t)$阈值附近的准束缚结构。
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p120-2.png", width: 39%),
-    caption: [阈值附近的顶—反顶过程，Phys. Rev. D 47 (1993) 56],
-  )
-]
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p120-1.jpeg", width: 100%),
-    caption: [2025年7月EPS-HEP报告原图，CMS在$t overline(t)$阈值附近发现增强，ATLAS在该会议报告确认对应结构。保留NRQCD建模、拟合分布、显著性和截面原始标记],
-  )
-]
-#block(
-  breakable: false,
-)[#note[ATLAS在2025年7月8日的官方说明指出，观测支持阈值附近极短暂的准束缚toponium解释，其详细性质仍需进一步QCD计算。这与单个顶夸克在通常强子化前已弱衰变可以同时成立。#footnote[ATLAS，#link("https://atlas.cern/Updates/Press-Statement/Quasi-Bound-Tops")[Quasi-bound top-quark pairs，2025年7月8日]。]]]
+#figure(
+  image("pic/ch4/source-p120-2.png", width: 39%),
+  caption: [阈值附近的顶—反顶过程，Phys. Rev. D 47 (1993) 56],
+)
+
+#figure(
+  image("pic/ch4/source-p120-1.jpeg", width: 100%),
+  caption: [2025年7月EPS-HEP报告原图，CMS在$t overline(t)$阈值附近发现增强，ATLAS在该会议报告确认对应结构。保留NRQCD建模、拟合分布、显著性和截面原始标记],
+)
+
+// #block(
+//   breakable: false,
+// )[#note[ATLAS在2025年7月8日的官方说明指出，观测支持阈值附近极短暂的准束缚toponium解释，其详细性质仍需进一步QCD计算。这与单个顶夸克在通常强子化前已弱衰变可以同时成立。#footnote[ATLAS，#link("https://atlas.cern/Updates/Press-Statement/Quasi-Bound-Tops")[Quasi-bound top-quark pairs，2025年7月8日]。]]]
 
 == 标准模型中的基本粒子
 
@@ -1811,25 +1771,25 @@ $ m_t=174.2 plus.minus 3.3 "GeV". $
 === 夸克、轻子及其反粒子
 
 
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p121-1.jpeg", width: 100%),
-    caption: [六种夸克的量子数和质量完整原表。$B$列为bottomness，花体$cal(B)$为重子数，质量数字保留该表的数据版本],
-  )
-]
-#block(breakable: false)[
-  #figure(
-    image("pic/ch4/source-p122-1.jpeg", width: 91%),
-    caption: [24个基本费米子及其反粒子原表，每列是一代。六种味的夸克各有$R,G,B$三色，共18个夸克态，加上六个轻子态为24个],
-  )
-]
+#figure(
+  image("pic/ch4/source-p121-1.jpeg", width: 100%),
+  caption: [六种夸克的量子数和质量完整原表。$B$列为bottomness，花体$cal(B)$为重子数，质量数字保留该表的数据版本],
+)
+
+
+#figure(
+  image("pic/ch4/source-p122-1.jpeg", width: 91%),
+  caption: [24个基本费米子及其反粒子原表，每列是一代。六种味的夸克各有$R,G,B$三色，共18个夸克态，加上六个轻子态为24个],
+)
+
 
 === 相互作用
 
-#block(breakable: false)[
-  #figure(image("pic/ch4/source-p123-1.jpeg", width: 100%), caption: [四种相互作用的比较与交换粒子示意])
-]
-原图列出强、电磁、弱、引力四种相互作用，其相对强度示意为$1,10^(-3),10^(-5),10^(-38)$。强相互作用的场量子为胶子，电磁相互作用为光子，弱相互作用为$W^+,W^-,Z^0$。原图把引力子的存在以问号标明。图下方用船上传球产生反冲的图像解释“粒子的交换产生力”的直觉。
+
+#figure(image("pic/ch4/source-p123-1.jpeg", width: 100%), caption: [四种相互作用的比较与交换粒子示意])
+
+
+强、电磁、弱、引力四种相互作用，其相对强度示意为$1,10^(-3),10^(-5),10^(-38)$。强相互作用的场量子为胶子，电磁相互作用为光子，弱相互作用为$W^+,W^-,Z^0$。原图把引力子的存在以问号标明。图下方用船上传球产生反冲的图像解释“粒子的交换产生力”的直觉。
 #block(
   breakable: false,
 )[#note[这些相对强度是定性尺度比较，实际耦合强弱依过程、动量尺度与归一化而定。标准模型包括强、电磁和弱相互作用，图中引力一行是为比较同时列入。]]
