@@ -35,5 +35,6 @@
   ]
 })
 #include "chap4.typ"
+#include "chap5.typ"
 #include "appendix1.typ"
 #include "appendix2.typ"
