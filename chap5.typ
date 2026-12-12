@@ -2,10 +2,8 @@
 #let dif = math.upright("d")
 
 #pagebreak(weak: true)
-#show heading.where(level: 2): it => block(sticky: true)[#it]
-#show heading.where(level: 3): it => block(sticky: true)[#it]
-#show heading.where(level: 4): it => block(sticky: true)[#it]
-#show figure: set block(breakable: false)
+
+#show figure: set block(breakable: true)
 
 = 量子电动力学 (Quantum Electrodynamics) <chap5-qed>
 
@@ -43,7 +41,7 @@
 
 #figure(
   image("pic/ch5/qed1-sm-fermions.png", width: 82%),
-  caption: [基本费米子的三代分类与相互作用。表内质量和中微子质量上限为原图采用的历史数值],
+  caption: [基本费米子的三代分类与相互作用],
 )
 
 #figure(
@@ -54,34 +52,31 @@
     [规范群], [$"U"(1)$], [$"SU"(3)$],
     [媒介粒子], [一种光子，电中性], [八种胶子，携带色荷],
     [耦合], [$alpha=e^2/(4 pi) approx 1/137$（低能）], [$alpha_s=g_s^2/(4 pi)$，随能标显著变化],
-    [势与物理性质], [Coulomb势的径向标度为$alpha/r$。真空极化使有效电荷随尺度变化，带电粒子可独立存在], [重夸克与反夸克的有效势常写作$V(r)=-4 alpha_s/(3 r)+sigma r$（略去加性常数）。短程渐近自由，长程色禁闭],
-    [计算与检验], [用Feynman规则作微扰展开，经正则化与重整化给出可检验预言，如Lamb位移和$g-2$], [高能硬过程可作微扰计算，低能软过程需结合非微扰方法与实验],
+    [势与物理性质],
+    [Coulomb势的径向标度为$alpha/r$。真空极化使有效电荷随尺度变化，带电粒子可独立存在],
+    [重夸克与反夸克的有效势常写作$V(r)=-4 alpha_s/(3 r)+sigma r$（略去加性常数）。短程渐近自由，长程色禁闭],
+
+    [计算与检验],
+    [用Feynman规则作微扰展开，经正则化与重整化给出可检验预言，如Lamb位移和$g-2$],
+    [高能硬过程可作微扰计算，低能软过程需结合非微扰方法与实验],
   ),
   caption: [QED和QCD的比较],
 )
 
 #figure(
   grid(
-    columns: (1fr, 1.18fr, 1fr),
+    columns: (1fr, 1.18fr, 1fr, 1fr),
     gutter: 0.7em,
     align: horizon,
     image("pic/ch5/qed1-electron-electron.png", width: 100%),
     image("pic/ch5/qed1-ep-structure.png", width: 100%),
     image("pic/ch5/qed1-pion-nucleon.png", width: 100%),
-  ),
-  caption: [从左至右为双电子散射、电子探测质子的弹性散射及$pi^- p arrow pi^0 n$的夸克层次示意。中图电磁交换探测质子的电磁顶点$Gamma_mu(q)$，顶点中的质子结构由强相互作用决定],
-)
 
-#figure(
-  grid(
-    columns: (1fr, 1fr),
-    gutter: 1em,
-    align: horizon,
-    image("pic/ch5/qed1-schwinger-grave.png", width: 88%),
     image("pic/ch5/qed1-alpha-s-pdg.png", width: 100%),
   ),
-  caption: [Schwinger墓碑上刻有电子反常磁矩的最低阶QED结果$alpha/(2 pi)$。右图为PDG（2023年8月）的$alpha_s(Q^2)$测定值与随$Q$的演化],
+  caption: [从左至右为双电子散射、电子探测质子的弹性散射及$pi^- p arrow pi^0 n$的夸克层次示意。中图电磁交换探测质子的电磁顶点$Gamma_mu (q)$，顶点中的质子结构由强相互作用决定。最右图是PDG（2023年8月）的$alpha_s (Q^2)$测定值与随$Q$的演化],
 )
+
 
 // QED1 第6–7页。Pohl等实验原图为 Nature 466, 213–216 (2010)。
 === 质子电荷半径
@@ -96,33 +91,33 @@
     image("pic/ch5/qed1-proton-structure.png", width: 80%),
     image("pic/ch5/qed1-muonic-hydrogen-comparison.png", width: 100%),
   ),
-  caption: [质子内部结构示意及普通氢、μ子氢的轨道尺度比较],
+  caption: [质子内部结构示意及普通氢、$μ$子氢的轨道尺度比较],
 )
 
-==== μ子氢Lamb位移
+==== $μ$子氢Lamb位移
 
 普通氢原子的能级依次受到Dirac精细结构、QED辐射修正、涉及核自旋的超精细结构以及质子有限尺寸的影响。质子的电荷分散在一个有限体积内，使靠近原点处的吸引作用减弱。对$Z=1$的氢样体系，最低阶有限尺寸修正可写成接触势
 $
-  delta V(bold(r))= (2 pi alpha)/3 chevron.l r_("Ep")^2 chevron.r delta^3(bold(r)).
+  delta V(bold(r))= (2 pi alpha)/3 chevron.l r_("Ep")^2 chevron.r delta^3(bold(r))
 $
 取期望值，并使用非相对论氢样$S$态在原点的波函数模方$abs(psi_(n 0)(0))^2=(m_r alpha)^3/(pi n^3)$，得到
 $
-  Delta E_("有限尺寸") &= (2 pi alpha)/3 chevron.l r_("Ep")^2 chevron.r abs(psi_(n L)(0))^2 \
-    &= (2 alpha^4)/(3 n^3) m_r^3 chevron.l r_("Ep")^2 chevron.r delta_(L 0), quad
-  m_r=(m_ell m_p)/(m_ell+m_p).
+  Delta E_("有限尺寸") & = (2 pi alpha)/3 chevron.l r_("Ep")^2 chevron.r abs(psi_(n L)(0))^2 \
+                       & = (2 alpha^4)/(3 n^3) m_r^3 chevron.l r_("Ep")^2 chevron.r delta_(L 0), quad
+                         m_r=(m_ell m_p)/(m_ell+m_p)
 $
-这里$m_r$是约化质量，$m_ell=m_e$或$m_mu$。$L>0$的非相对论波函数在原点消失，最低阶修正集中于$S$态。μ子氢的负μ子质量比电子大，约化质量增大、轨道收缩，质子尺寸效应按$m_r^3$增强。
+这里$m_r$是约化质量，$m_ell=m_e$或$m_mu$。$L>0$的非相对论波函数在原点消失，最低阶修正集中于$S$态。$μ$子氢的负$μ$子质量比电子大，约化质量增大、轨道收缩，质子尺寸效应按$m_r^3$增强。
 
 #figure(
   image("pic/ch5/qed1-ordinary-hydrogen-levels.png", width: 72%),
   caption: [普通氢能级从Bohr能级、Dirac精细结构到Lamb位移、超精细结构和质子有限尺寸的示意。$F$是包括核自旋在内的总角动量],
 )
 
-Pohl等在氢气靶中制备μ子氢，以多程腔内的脉冲激光驱动亚稳$2S$态向$2P$态跃迁，并探测随后$2P arrow 1S$释放的约$2 "keV"$ X射线。扫描激光频率得到共振峰，再结合QED、反冲与质子结构的能级计算反推出$r_p$。2010年的结果为$r_p=0.84184(67) "fm"$，与当时采用的CODATA值$0.8768(69) "fm"$相差$5.0$个标准差。这项历史差异引发了质子半径之谜。#link("https://doi.org/10.1038/nature09250")[Pohl等，Nature 466, 213–216 (2010)]。
+Pohl等在氢气靶中制备$μ$子氢，以多程腔内的脉冲激光驱动亚稳$2S$态向$2P$态跃迁，并探测随后$2P arrow 1S$释放的约$2 "keV"$ X射线。扫描激光频率得到共振峰，再结合QED、反冲与质子结构的能级计算反推出$r_p$。2010年的结果为$r_p=0.84184(67) "fm"$，与当时采用的CODATA值$0.8768(69) "fm"$相差$5.0$个标准差。这项历史差异引发了质子半径之谜。#link("https://doi.org/10.1038/nature09250")[Pohl等，Nature 466, 213–216 (2010)]。
 
 #figure(
   image("pic/ch5/qed1-muonic-hydrogen-beam.png", width: 79%),
-  caption: [2010年μ子氢实验的束线、氢气靶和多程激光腔],
+  caption: [2010年$μ$子氢实验的束线、氢气靶和多程激光腔],
 )
 
 #figure(
@@ -133,56 +128,41 @@ Pohl等在氢气靶中制备μ子氢，以多程腔内的脉冲激光驱动亚�
     image("pic/ch5/qed1-muonic-hydrogen-levels.png", width: 100%),
     image("pic/ch5/qed1-muonic-hydrogen-resonance.png", width: 100%),
   ),
-  caption: [μ子氢的级联、激光激发和能级间隔，以及约$49.9 "THz"$附近的共振数据。图中保留了当时CODATA与电子散射的参照位置],
+  caption: [$μ$子氢的级联、激光激发和能级间隔，以及约$49.9 "THz"$附近的共振数据。图中保留了当时CODATA与电子散射的参照位置],
 )
 
 ==== 电子–质子弹性散射
 
 电子和质子可通过交换一个虚光子发生弹性散射。令$Q^2=-q^2>0$为四动量转移的平方，$tau=Q^2/(4m_p^2)$，$theta$为实验室系电子散射角。在单光子交换近似下，未极化Rosenbluth微分截面为
 $
-  (frac(upright(d) sigma,upright(d) Omega))_0
-    = (frac(upright(d) sigma,upright(d) Omega))_("Mott")
-      [frac(G_E^2(Q^2)+tau G_M^2(Q^2),1+tau)
-      +2tau G_M^2(Q^2) tan^2(theta/2)].
+  (frac(upright(d) sigma, upright(d) Omega))_0
+  = (frac(upright(d) sigma, upright(d) Omega))_("Mott")
+  [frac(G_E^2(Q^2)+tau G_M^2(Q^2), 1+tau)
+    +2tau G_M^2(Q^2) tan^2(theta/2)]
 $
-Mott因子给出点状散射的基准（含相应的运动学反冲因子），$G_E$和$G_M$分别是电和磁的Sachs形状因子。对质子，$G_E^p(0)=1$，低$Q^2$展开为
+Mott因子给出点状散射的基准（含相应的运动学反冲因子），$G_E$和$G_M$分别是电和磁的Sachs形状因子。对质子，$G_E^p (0)=1$，低$Q^2$展开为
 $
-  G_E^p(Q^2)=1-Q^2/6 chevron.l r_("Ep")^2 chevron.r+O(Q^4),
+  G_E^p (Q^2)=1-Q^2/6 chevron.l r_("Ep")^2 chevron.r+O(Q^4),
   quad
   r_p^2=chevron.l r_("Ep")^2 chevron.r
-  =-6 lr( frac(upright(d) G_E^p(Q^2), upright(d) Q^2) |)_(Q^2=0).
+  =-6 lr(frac(upright(d) G_E^p (Q^2), upright(d) Q^2) |)_(Q^2=0)
 $
 因此，散射法测量低动量转移处的截面，并从电形状因子在零点的斜率提取半径。光谱法通过有限尺寸造成的能移提取同一个均方电荷半径。两种测量需要不同的实验处理和理论修正。
-
-#figure(
-  grid(
-    columns: (1fr, 1fr),
-    gutter: 1em,
-    align: horizon,
-    image("pic/ch5/qed1-ep-probe-illustration.png", width: 100%),
-    image("pic/ch5/qed1-ep-one-photon.png", width: 100%),
-  ),
-  caption: [电磁探测质子的示意和单光子交换图。质子顶点包含$G_E$和$G_M$],
-)
 
 #figure(
   grid(
     columns: (1.03fr, 0.97fr),
     gutter: 0.9em,
     align: horizon,
-    image("pic/ch5/qed1-electron-scattering-setup.png", width: 100%),
-    image("pic/ch5/qed1-proton-radius-comparison.png", width: 100%),
+    image("pic/ch5/qed1-ep-one-photon.png", width: 80%), image("pic/ch5/qed1-proton-radius-comparison.png", width: 80%),
   ),
-  caption: [电子散射实验装置示意及质子半径历史结果对比。横轴为$r_p$，图中按来源保留各中心值、误差与参照带],
+  caption: [单光子交换图及质子半径历史结果对比。横轴为$r_p$，图中按来源保留各中心值、误差与参照带],
 )
-
-// QED1 第8页。
-本章参考 Bettini 的 _Introduction to Elementary Particle Physics_、Halzen 与 Martin 的 _Quarks & Leptons_，以及 Griffiths 的 _Introduction to Elementary Particles_。
 
 === 量子电动力学的形成
 
 // QED1 第9–10页。
-QED是发展最早的量子场论之一，描述电磁场同带电轻子、夸克等粒子之间的相互作用。基本过程包括光子的发射与吸收、带电粒子的产生与湮灭、带电粒子之间的散射以及光子与带电粒子的散射。它适用于原子、分子、凝聚态、核和粒子物理，基本假设明确，并且可进行高精度实验检验。
+QED是发展最早的量子场论之一，描述*电磁场同带电轻子、夸克等粒子*之间的相互作用。基本过程包括光子的发射与吸收、带电粒子的产生与湮灭、带电粒子之间的散射以及光子与带电粒子的散射。它适用于原子、分子、凝聚态、核和粒子物理，基本假设明确，并且可进行高精度实验检验。
 
 1927年，Paul Dirac提出辐射与物质相互作用的量子理论，把电磁辐射场量子化，将光的吸收、受激发射和自发发射纳入同一描述。Wolfgang Pauli、Eugene Wigner、Pascual Jordan和Werner Heisenberg也推动了这一理论的发展。1932年，Enrico Fermi对辐射量子理论作了系统阐述。1930年代对高阶过程的计算暴露出困难，电子自能与真空极化涉及紫外发散，Bloch、Nordsieck和Weisskopf等人的工作也揭示了软光子和高阶辐射修正的问题。
 
@@ -191,31 +171,26 @@ QED是发展最早的量子场论之一，描述电磁场同带电轻子、夸�
 
 1947年6月的Shelter Island会议上，Willis Lamb报告了氢原子$2S_(1/2)$与$2P_(1/2)$的能级差，Isidor Isaac Rabi报告了氢和氘超精细结构测量中的偏差。Kramers等在会前提出把自相互作用中普遍出现的电子自能吸收进质量的重新定义。Hans Bethe在会后返程的火车上用这个思路估算能移，把束缚态的自能同自由电子自能比较，得到接近实验的约$1040 "MHz"$。#link("https://doi.org/10.1103/PhysRev.72.339")[Bethe，Phys. Rev. 72, 339 (1947)]。
 
-#figure(
-  image("pic/ch5/qed1-shelter-island.png", width: 92%),
-  caption: [1947年Shelter Island会议合影，保留原图的人名标注],
-)
-
 Dirac已在1933年讨论了有效电荷。真空极化使探针测得的电荷随尺度变化。束缚电子的辐射自能则会影响原子能级，一种直观图像是电磁真空涨落使电子在未扰动位置附近发生微小位移。$S$态和$P$态的波函数在核附近的分布不同，$2S_(1/2)$的自能位移比$2P_(1/2)$大，因此两者原有的简并被解除。
 
-#figure(
-  grid(
-    columns: (1.4fr, 0.62fr, 0.85fr),
-    gutter: 0.8em,
-    align: horizon,
-    image("pic/ch5/qed1-dirac-chalkboard.png", width: 100%),
-    image("pic/ch5/qed1-bethe.png", width: 98%),
-    image("pic/ch5/qed1-hydrogen-orbitals.png", width: 88%),
-  ),
-  caption: [Dirac、Bethe及氢原子的$2S$和$2P$轨道概率分布示意。$2S$在原点有非零振幅],
-)
+// #figure(
+//   grid(
+//     columns: (1.4fr, 0.62fr, 0.85fr),
+//     gutter: 0.8em,
+//     align: horizon,
+//     image("pic/ch5/qed1-dirac-chalkboard.png", width: 100%),
+//     image("pic/ch5/qed1-bethe.png", width: 98%),
+//     image("pic/ch5/qed1-hydrogen-orbitals.png", width: 88%),
+//   ),
+//   caption: [Dirac、Bethe及氢原子的$2S$和$2P$轨道概率分布示意。$2S$在原点有非零振幅],
+// )
 
-1940年代中后期，朝永振一郎、Julian Schwinger和Richard Feynman分别发展了相对论QED。系统的重整化把紫外发散逐阶吸收到质量、电荷及场归一化等参数的定义中，从而给出有限的物理预言。1949年，Freeman Dyson说明了这些表述之间的等价性。朝永、Schwinger与Feynman因此共同获得1965年Nobel物理学奖。
+1940年代中后期，朝永振一郎、Julian Schwinger和Richard Feynman分别发展了相对论QED。系统的*重整化*把紫外发散逐阶吸收到质量、电荷及场归一化等参数的定义中，从而给出有限的物理预言。1949年，Freeman Dyson说明了这些表述之间的等价性。朝永、Schwinger与Feynman因此共同获得1965年Nobel物理学奖。
 
-#figure(
-  image("pic/ch5/qed1-qed-nobel.png", width: 87%),
-  caption: [朝永振一郎、Julian Schwinger和Richard Feynman],
-)
+// #figure(
+//   image("pic/ch5/qed1-qed-nobel.png", width: 87%),
+//   caption: [朝永振一郎、Julian Schwinger和Richard Feynman],
+// )
 
 // QED1 第14–15页。
 === 束流磁共振与微波技术
@@ -224,10 +199,10 @@ Dirac已在1933年讨论了有效电荷。真空极化使探针测得的电荷�
 
 第二次世界大战期间，Rabi任MIT Radiation Laboratory副主任，参与雷达研发。哥伦比亚大学的相关团队开展了磁控管等微波器件研究。雷达技术推动了微波源、谐振腔和微波频率测量的发展，为战后的精密光谱实验提供了条件。Lamb与Retherford测得氢的能级位移，Kusch与Foley测得电子磁矩偏离Dirac值。两项实验把不同微观态的响应转化为易于精确读出的共振信号，成为检验QED辐射修正的基准。
 
-#figure(
-  image("pic/ch5/qed1-rabi.png", width: 29%),
-  caption: [Isidor Isaac Rabi（1898–1988）],
-)
+// #figure(
+//   image("pic/ch5/qed1-rabi.png", width: 29%),
+//   caption: [Isidor Isaac Rabi（1898–1988）],
+// )
 
 Rabi支持并指导Schwinger，也延揽Willis Lamb、Polykarp Kusch、Charles Townes和Norman Ramsey等人。他公开支持吴健雄获Nobel奖，1954年在Oppenheimer听证会上为其作证。Rabi参与创建Brookhaven国家实验室，也是推动建立CERN的科学家之一。
 
@@ -236,19 +211,20 @@ Rabi支持并指导Schwinger，也延揽Willis Lamb、Polykarp Kusch、Charles T
 // QED1 第16–19页。
 === 氢原子精细结构与Dirac简并
 
-氢原子电子态记作$n L_j$。$n$是主量子数，$L=0,1,dots,n-1$是轨道角动量量子数，分别记为$S,P,D,F,dots$。电子自旋为$1/2$，电子总角动量量子数为$j$。电子速度典型地满足$beta=v/c approx 10^(-2)$，最低阶可用Coulomb势$V(r) prop -1/r$中的Schrödinger方程描述。能量只依赖$n$，
+氢原子电子态记作$n L_j$。$n$是主量子数，$L=0,1,dots,n-1$是轨道角动量量子数，分别记为$S,P,D,F,dots$。电子自旋为$1/2$，电子总角动量量子数为$j$。电子速度典型地满足$beta=v/c approx 10^(-2)$，最低阶可用Coulomb势$V(r) prop -1/r$中的Schrödinger方程描述。能量只依赖$n$，得到Bohr能级
 $
-  E_n=-frac(R h c, n^2)=-frac(13.6 "eV",n^2).
+  E_n=-frac(R h c, n^2)=-frac(13.6 "eV", n^2)
 $
 $R$为Rydberg常数，在能量尺度$R h c$中体现$alpha^2$的依赖。$n=2$和$n=1$间的粗结构间距为
 $
-  E_2-E_1=R h c(1-1/4)=3/4 R h c=10.2 "eV".
+  E_2-E_1=R h c(1-1/4)=3/4 R h c=10.2 "eV"
 $
+分辨率提高后，同一谱线可分解成若干邻近谱线。
 
-分辨率提高后，同一谱线可分解成若干邻近谱线。精细结构包括相对论动能、spin–orbit耦合和Darwin项等Dirac修正。对氢原子，展开至相对主能量的$alpha^2$阶，得到
+精细结构包括相对论动能、spin–orbit耦合和Darwin项等Dirac修正。对氢原子，展开至相对主能量的$alpha^2$阶，得到
 $
   E_(n,j) =
-  -frac(R h c,n^2) [1+ frac(alpha^2,n) (frac(1,j+1/2)-frac(3,4n))].
+  -frac(R h c, n^2) [1+ frac(alpha^2, n) (frac(1, j+1/2)-frac(3, 4n))]
 $
 $L>0$时有$j=L+1/2$和$j=L-1/2$两种可能，$S$态只有$j=1/2$。固定$n$，不计各$j$内部的磁简并，$n L_j$一共有$2n-1$种，但能量只由$n,j$决定，只有$n$个不同值。特别地，Dirac方程在静态点Coulomb势中预言$E(2S_(1/2))=E(2P_(1/2))$。
 
@@ -265,21 +241,20 @@ $L>0$时有$j=L+1/2$和$j=L-1/2$两种可能，$S$态只有$j=1/2$。固定$n$�
 
 1947年，Lamb和Retherford用微波实验发现$2S_(1/2)$高于$2P_(1/2)$，初报的间隔约$1 "GHz"$。这一位移的近似值为
 $
-  frac(Delta E_"L",h)
-  = frac(E(2S_(1/2))-E(2P_(1/2)),h)
-  = (1057.8 plus.minus 0.1) "MHz".
+  frac(Delta E_"L", h)
+  = frac(E(2S_(1/2))-E(2P_(1/2)), h)
+  = (1057.8 plus.minus 0.1) "MHz"
 $
-这对应约$4.375 "μeV"$。作为后续精密测量的例子，Lundeen和Pipkin在1981年得到$1057.845(9) "MHz"$。这类测量要求在经典外场中的Dirac方程之外加入电磁场自身的量子涨落。#link("https://doi.org/10.1103/PhysRev.72.241")[Lamb与Retherford，Phys. Rev. 72, 241 (1947)]，#link("https://doi.org/10.1103/PhysRevLett.46.232")[Lundeen与Pipkin，Phys. Rev. Lett. 46, 232 (1981)]。
+这对应约$4.375 "μeV"$。作为后续精密测量的例子，Lundeen和Pipkin在1981年得到$1057.845(9) "MHz"$。这类测量要求在*经典外场中的Dirac方程之外加入电磁场自身的量子涨落*。#link("https://doi.org/10.1103/PhysRev.72.241")[Lamb与Retherford，Phys. Rev. 72, 241 (1947)]，#link("https://doi.org/10.1103/PhysRevLett.46.232")[Lundeen与Pipkin，Phys. Rev. Lett. 46, 232 (1981)]。
 
 #figure(
   grid(
-    columns: (1.27fr, 0.73fr),
+    columns: 1.27fr,
     gutter: 1em,
     align: horizon,
-    image("pic/ch5/qed1-lamb-hydrogen-levels.png", width: 100%),
-    image("pic/ch5/qed1-lamb.png", width: 78%),
+    image("pic/ch5/qed1-lamb-hydrogen-levels.png", width: 50%),
   ),
-  caption: [氢的$n=1,2$能级和微波激发路线，右为Willis Lamb。精细结构间距约$45.2 "μeV"$。左图$6.3 "μeV"$的原标注与Lamb位移的频率换算不符，应为约$4.375 "μeV"$],
+  caption: [氢的$n=1,2$能级和微波激发路线，精细结构间距约$45.2 "μeV"$；$6.3 "μeV"$的原标注与Lamb位移的频率换算不符，应为约$4.375 "μeV"$],
 )
 
 $2S_(1/2)$是亚稳态。$2S_(1/2) arrow 1S_(1/2)$的电偶极单光子跃迁因$Delta L=0$而禁戒。电偶极选择定则要求$Delta L=plus.minus 1$。$2S_(1/2) arrow 2P_(1/2)$虽然符合轨道选择定则，能级差很小，所以自发辐射速率受$omega^3$因子强烈抑制。可用寿命相差悬殊的$2S$态与$2P$态把跃迁转化为束流损失信号。
@@ -330,8 +305,8 @@ $
 
 固定微波频率，扫描磁场并记录电流最小的位置，再改变频率重复。线性Zeeman区可用
 $
-  nu_m(B) approx nu_0 + frac(mu_B,h) B (g_(P_(3/2)) m - g_(S_(1/2))/2),
-  quad nu_0=frac(E(2P_(3/2))-E(2S_(1/2)),h)
+  nu_m(B) approx nu_0 + frac(mu_B, h) B (g_(P_(3/2)) m - g_(S_(1/2))/2),
+  quad nu_0=frac(E(2P_(3/2))-E(2S_(1/2)), h)
 $
 拟合三组共振点。线性项是末态和初态的两个Zeeman位移之差。三条拟合线在$B=0$交于同一频率，约$10 "GHz"$。Dirac理论把$2S_(1/2)$和$2P_(1/2)$视为简并，故对应的零场值约$11 "GHz"$。二者相减得到$2S_(1/2)$相对于$2P_(1/2)$上移约$1 "GHz"$的结果。更精密的分析要计入超精细结构和非线性Zeeman效应。
 
@@ -360,7 +335,7 @@ $
 $
 Euler–Lagrange方程为
 $
-  partial_mu (frac(partial cal(L)_0, partial(partial_mu phi_i)))=frac(partial cal(L)_0,partial phi_i).
+  partial_mu (frac(partial cal(L)_0, partial(partial_mu phi_i)))=frac(partial cal(L)_0, partial phi_i).
 $
 把$psi$和$overline(psi)$当作独立变分变量，对$overline(psi)$变分得
 $
@@ -368,12 +343,12 @@ $
 $
 平面波分量满足$E^2=bold(p)^2+m^2$。量子化后，正负频部分分别联系粒子和反粒子，自由Dirac理论因此包含与电子对应的正电子。电子内禀自旋算符为
 $
-  bold(S)=1/2 bold(Sigma)=1/2 mat(bold(sigma),0; 0,bold(sigma)),
+  bold(S)=1/2 bold(Sigma)=1/2 mat(bold(sigma), 0; 0, bold(sigma)),
 $
 其中$bold(sigma)$为Pauli矩阵组成的三分量。耦合到外磁场后，从Dirac理论的非相对论极限得到自旋磁矩
 $
   H_"int" = -bold(mu)_S dot.op bold(B), quad
-  bold(mu)_S = g_S frac(q,2m_e) bold(S), quad g_S=2.
+  bold(mu)_S = g_S frac(q, 2m_e) bold(S), quad g_S=2.
 $
 这里$q=-e$为电子电荷，$e>0$。写回$hbar$，Bohr磁子和核磁子分别为
 $
@@ -395,8 +370,8 @@ $
 
 忽略核自旋的耦合，电子总角动量为$bold(J)=bold(L)+bold(S)$。Landé因子用$bold(L)$、$bold(S)$各自沿$bold(J)$的投影计算。由$2 bold(S) dot.op bold(J)=bold(J)^2+bold(S)^2-bold(L)^2$得
 $
-  g_J &= a(J,L,S)g_L+b(J,L,S)g_S, \
-  b(J,L,S) &= frac(J(J+1)+S(S+1)-L(L+1),2J(J+1)), quad a=1-b.
+       g_J & = a(J,L,S)g_L+b(J,L,S)g_S, \
+  b(J,L,S) & = frac(J(J+1)+S(S+1)-L(L+1), 2J(J+1)), quad a=1-b.
 $
 原子中不同的$(J,L,S)$组合提供不同的权重，因此可以用多个谱线的Zeeman分裂区分$g_L$和$g_S$。
 
@@ -409,12 +384,12 @@ Rabi的束流磁共振以静磁场下的Larmor进动频率作为可测量量。�
 
 对匀强磁场中的带电粒子，还可把自旋进动频率与轨道回旋频率直接相减。取$bold(B)$为正轴，且速度垂直于磁场，用带符号的角频率表示
 $
-  omega_c=-frac(q B,gamma m), quad
-  omega_s=-g frac(q B,2m)-(1-gamma)frac(q B,gamma m).
+  omega_c=-frac(q B, gamma m), quad
+  omega_s=-g frac(q B, 2m)-(1-gamma)frac(q B, gamma m).
 $
 两者的差为
 $
-  omega_a=omega_s-omega_c=-frac(g-2,2)frac(q B,m), quad a=frac(g-2,2).
+  omega_a=omega_s-omega_c=-frac(g-2, 2)frac(q B, m), quad a=frac(g-2, 2).
 $
 如果定义为$omega_c-omega_s$，右侧应变号。这个可观测的相对进动也用于后面的μ子$g-2$实验。
 
@@ -445,8 +420,7 @@ Kusch和Foley用原子束磁共振分辨不同电子态的$g_J$。静磁场确�
     columns: (3.6fr, 1fr),
     gutter: 1em,
     align: horizon,
-    image("pic/ch5/qed1-kusch-apparatus.png", width: 100%),
-    image("pic/ch5/qed1-kusch.png", width: 100%),
+    image("pic/ch5/qed1-kusch-apparatus.png", width: 100%), image("pic/ch5/qed1-kusch.png", width: 100%),
   ),
   caption: [Kusch–Foley装置中的原子束轨迹，右为Polykarp Kusch。A磁铁与狭缝选态，C区的射频场驱动跃迁，B磁铁使改变了磁子态的原子走向不同轨迹],
 )
@@ -461,9 +435,9 @@ Kusch和Foley用原子束磁共振分辨不同电子态的$g_J$。静磁场确�
   table(
     columns: (auto, 1fr, auto),
     table.header([原子与电子态], [轨道和自旋贡献], [$g_J$]),
-    [Na，$attach(S,tl: 2)_(1/2)$], [$L=0$，主要测自旋磁矩], [$g_S$],
-    [Ga、In，$attach(P,tl: 2)_(1/2)$], [轨道和自旋贡献部分抵消], [$(4 g_L-g_S)/3$],
-    [Ga，$attach(P,tl: 2)_(3/2)$], [轨道和自旋以另一组权重相加], [$(2 g_L+g_S)/3$],
+    [Na，$attach(S, tl: 2)_(1/2)$], [$L=0$，主要测自旋磁矩], [$g_S$],
+    [Ga、In，$attach(P, tl: 2)_(1/2)$], [轨道和自旋贡献部分抵消], [$(4 g_L-g_S)/3$],
+    [Ga，$attach(P, tl: 2)_(3/2)$], [轨道和自旋以另一组权重相加], [$(2 g_L+g_S)/3$],
   ),
   caption: [不同原子态的Landé因子],
 )
@@ -471,7 +445,7 @@ Kusch和Foley用原子束磁共振分辨不同电子态的$g_J$。静磁场确�
 Kusch–Foley得到
 $
   g_S/2=1.00119 plus.minus 0.00005,
-  quad a_e=frac(g_S-2,2)=0.00119 plus.minus 0.00005.
+  quad a_e=frac(g_S-2, 2)=0.00119 plus.minus 0.00005.
 $
 电子磁矩大小比Dirac值大约$0.12%$。Kusch因精确测定电子磁矩，与研究氢精细结构的Lamb共同获得1955年Nobel物理学奖。#link("https://doi.org/10.1103/PhysRev.74.250")[Kusch与Foley，Phys. Rev. 74, 250 (1948)]。
 
@@ -489,7 +463,7 @@ $
 在理想的储存环中，$bold(beta) perp bold(B)$、电场引起的修正可忽略时，自旋相对于动量方向的进动角频率为
 $
   bold(omega)_a = bold(omega)_s - bold(omega)_c
-                 = -a_mu q_mu/m_mu bold(B).
+  = -a_mu q_mu/m_mu bold(B).
 $
 $g_mu=2$时自旋与动量方向同速转动。反常磁矩使两者的夹角随时间变化。正μ子通过$mu^+ -> e^+ nu_e bar(nu)_mu$衰变，较高能正电子的出射方向和母粒子自旋相关，环内量能器记录的正电子计数因此带有$omega_a$的振荡。用核磁共振校准μ子所经历的磁场，并校正束流运动与电场效应，就能从进动频率提取$a_mu$。
 
@@ -498,8 +472,7 @@ $g_mu=2$时自旋与动量方向同速转动。反常磁矩使两者的夹角随
     columns: (0.9fr, 1.1fr),
     gutter: 1em,
     align: horizon,
-    image("pic/ch5/qed2-muon-orbits.png", width: 100%),
-    image("pic/ch5/qed2-muon-bnl.png", width: 100%),
+    image("pic/ch5/qed2-muon-orbits.png", width: 100%), image("pic/ch5/qed2-muon-bnl.png", width: 100%),
   ),
   caption: [自旋相对动量方向的进动示意与2011年BNL E821结果的比较图。图中各理论估计有不同中心值和不确定度，偏差约为$3 sigma$。],
 )
@@ -514,9 +487,9 @@ $g_mu=2$时自旋与动量方向同速转动。反常磁矩使两者的夹角随
 // QED2，第5–6页。第6页并列的2023年论文与2025年最终数据分开标明。
 Fermilab于2021年发表首轮结果。和BNL合并后的实验平均值，与Muon $g-2$ Theory Initiative在2020年白皮书（WP20）给出的标准模型计算比较为
 $
-  a_mu^("SM, WP20") &= 0.00116591810(43), quad 0.37 "ppm", \
-  a_mu^("exp, 2021") &= 0.00116592061(41), quad 0.35 "ppm", \
-  a_mu^("exp, 2021") - a_mu^("SM, WP20") &= 0.00000000251(59) approx 4.2 sigma.
+                       a_mu^("SM, WP20") & = 0.00116591810(43), quad 0.37 "ppm", \
+                      a_mu^("exp, 2021") & = 0.00116592061(41), quad 0.35 "ppm", \
+  a_mu^("exp, 2021") - a_mu^("SM, WP20") & = 0.00000000251(59) approx 4.2 sigma.
 $
 #figure(
   image("pic/ch5/qed2-muon-2021.png", width: 69%),
@@ -529,9 +502,9 @@ $
 2025年，Fermilab发表全部六个运行期的最终合并值
 $
   a_mu^("FNAL", 2025)
-    = (116592070.5 plus.minus underbrace(11.4, "stat.")
-                   plus.minus underbrace(9.1, "syst.")
-                   plus.minus underbrace(2.1, "ext.")) times 10^(-11).
+  = (116592070.5 plus.minus underbrace(11.4, "stat.")
+    plus.minus underbrace(9.1, "syst.")
+    plus.minus underbrace(2.1, "ext.")) times 10^(-11).
 $
 三项分别为统计、系统与外部输入的不确定度。论文将Fermilab合并值写为$1165920705(148) times 10^(-12)$，相对精度为127 ppb。2025年新增数据给出$1165920710(162) times 10^(-12)$，和BNL合并后的实验世界平均为$1165920715(145) times 10^(-12)$。Muon $g-2$ Theory Initiative的2025年白皮书（WP25）采用基于格点QCD的最低阶强子真空极化评估，给出的标准模型结果为
 $
@@ -554,7 +527,7 @@ J-PARC探索以不同储存和聚焦方案独立测量μ子反常磁矩。其他
 在给定原子核的经典库仑势$V(r) prop -1/r$时，氢原子的Dirac能级（扣除静质量，展开到精细结构修正）为
 $
   E_(n,j) = - (R h c)/n^2
-    [1 + alpha^2/n (1/(j+1/2)-3/(4n))] + O(m_e alpha^6).
+  [1 + alpha^2/n (1/(j+1/2)-3/(4n))] + O(m_e alpha^6).
 $
 这里$R$为在相应质量近似下的Rydberg常量。能级只依赖主量子数$n$和总角动量$j$，所以$2 S_(1/2)$与$2 P_(1/2)$简并。Dirac方程
 $
@@ -622,14 +595,14 @@ $
 )
 
 #block(breakable: false)[
-*思考题（多选）* 关于量子场论，下列说法正确的是
+  *思考题（多选）* 关于量子场论，下列说法正确的是
 
-- A. 各种不同粒子的场在空间中相互重叠地充满全空间
-- B. 真空中充满各种场
-- C. 粒子和场具有同等的地位
-- D. 所有的场都处于基态时为物理真空
+  - A. 各种不同粒子的场在空间中相互重叠地充满全空间
+  - B. 真空中充满各种场
+  - C. 粒子和场具有同等的地位
+  - D. 所有的场都处于基态时为物理真空
 
-答案为A、B、D。D在自由场描述中可逐场理解。存在相互作用时，物理真空应理解为完整场体系的共同最低能态。
+  答案为A、B、D。D在自由场描述中可逐场理解。存在相互作用时，物理真空应理解为完整场体系的共同最低能态。
 ]
 
 == 规范对称与相互作用
@@ -637,7 +610,7 @@ $
 // QED2，第13–14页。统一采用 (+,−,−,−)；原第14、17、22页 Maxwell 动能项的正号据此更正。
 === 电磁势的局域规范变换
 
-取自然单位制$hbar=c=1$和Heaviside–Lorentz单位制，度规为$eta_(mu nu)=diag(1,-1,-1,-1)$。电磁四势、四维梯度与四维电流为
+取自然单位制$hbar=c=1$和Heaviside–Lorentz单位制，度规为$eta_(mu nu)=diag(1, -1, -1, -1)$。电磁四势、四维梯度与四维电流为
 $
   A^mu=(phi, bold(A)), quad A_mu=(phi,-bold(A)), quad
   partial_mu=(partial_t,nabla), quad J^mu=(rho,bold(j)).
@@ -665,21 +638,20 @@ $
 第一项是无源场的动能项，其局域规范不变性来自$F_(mu nu)$的不变性。直接加入$A_mu A^mu$则破坏该变换下的不变性，QED中的光子是无质量的。对$A_nu$应用Euler–Lagrange方程有
 $
   partial_mu pdv(cal(L)_"EM", (partial_mu A_nu))
-                     = pdv(cal(L)_"EM", A_nu) .
+  = pdv(cal(L)_"EM", A_nu) .
 $
-利用$pdv(cal(L)_"EM",(partial_mu A_nu))=-F^(mu nu)$，得到有源Maxwell方程和连续性方程
+利用$pdv(cal(L)_"EM", (partial_mu A_nu))=-F^(mu nu)$，得到有源Maxwell方程和连续性方程
 $
-  partial_mu F^(mu nu) &= J^nu, \
-  partial_nu J^nu &= partial_nu partial_mu F^(mu nu)=0, \
-  partial_t rho+nabla dot.op bold(j)&=0.
+                partial_mu F^(mu nu) & = J^nu, \
+                     partial_nu J^nu & = partial_nu partial_mu F^(mu nu)=0, \
+  partial_t rho+nabla dot.op bold(j) & =0.
 $
 在SI约定下，有源Maxwell方程右侧带$mu_0$。外部电流守恒时，相互作用项的变化$J^mu partial_mu alpha$只是全微分，于边界项消失时作用量不变。
 
 对电荷守恒的实验检验包括对假想中子衰变$n->p nu_e bar(nu)_e$的分支比限制，以及对电子衰变$e^- -> nu gamma$的寿命限制，
 $
-  Gamma(n->p nu_e bar(nu)_e)/Gamma(n->"all")
-       &< 8 times 10^(-27) quad (68% " C.L."), \
-  tau_(e^- -> nu gamma) &>= 6.6 times 10^28 " yr" quad (90% " C.L.").
+  Gamma(n->p nu_e bar(nu)_e)/Gamma(n->"all") & < 8 times 10^(-27) quad (68% " C.L."), \
+                       tau_(e^- -> nu gamma) & >= 6.6 times 10^28 " yr" quad (90% " C.L.").
 $
 电荷严格守恒时，电子作为最轻的带电粒子是稳定的。#link("https://pdg.lbl.gov/2025/reviews/rpp2025-rev-conservation-laws.pdf")[Particle Data Group，Tests of Conservation Laws]。#link("https://doi.org/10.1103/PhysRevLett.115.231802")[Borexino Collaboration，Phys. Rev. Lett. *115*, 231802（2015）]。
 
@@ -717,10 +689,9 @@ $
 $
 从而得到完整的QED Lagrangian密度和耦合的运动方程
 $
-  cal(L)_"QED"
-    &= bar(psi)(i gamma^mu D_mu-m)psi - 1/4 F_(mu nu)F^(mu nu), \
-  (i gamma^mu D_mu-m)psi&=0, quad
-  partial_mu F^(mu nu)=q bar(psi) gamma^nu psi .
+            cal(L)_"QED" & = bar(psi)(i gamma^mu D_mu-m)psi - 1/4 F_(mu nu)F^(mu nu), \
+  (i gamma^mu D_mu-m)psi & =0, quad
+                           partial_mu F^(mu nu)=q bar(psi) gamma^nu psi .
 $
 第一式的物质场部分含自由Dirac项和相互作用项。电磁场是带电物质场产生的，同时又作用于物质场。相对论协变允许全局相位对称，局域$"U"(1)$是进一步用于构造相互作用的规范要求。
 
@@ -745,14 +716,14 @@ $
 QED的电磁规范群为$"U"(1)_"em"$，QCD的色规范群为$"SU"(3)_C$，电弱理论的规范群为$"SU"(2)_L times "U"(1)_Y$。色$"SU"(3)_C$作用于色自由度并决定强相互作用的规范耦合。强子分类的味$"SU"(3)$作用于轻夸克的味，是因夸克质量差与电磁效应而破缺的近似全局对称性。重子数和轻子数属于不同于电荷的相加量，最小标准模型中的相应全局守恒在某些条件下可被量子效应破坏，例如电弱异常可使$B+L$改变。QED的规范耦合是讨论QCD与电弱理论的基础。
 
 #block(breakable: false)[
-*思考题（单选）* 强相互作用场理论的规范变换对称群是
+  *思考题（单选）* 强相互作用场理论的规范变换对称群是
 
-- A. $"SU"(2)$
-- B. $"SU"(3)$
-- C. $"SU"(2) times "U"(1)$
-- D. $"U"(1)$
+  - A. $"SU"(2)$
+  - B. $"SU"(3)$
+  - C. $"SU"(2) times "U"(1)$
+  - D. $"U"(1)$
 
-答案为B，具体是色$"SU"(3)_C$。
+  答案为B，具体是色$"SU"(3)_C$。
 ]
 
 == Feynman图与规则
@@ -784,39 +755,39 @@ $
 $
   S_(f i)^((2))
   = i^2/2! integral upright(d)^4 x integral upright(d)^4 y
-    bra(f) T[cal(L)_"int"(x) cal(L)_"int"(y)] ket(i) .
+  bra(f) T[cal(L)_"int"(x) cal(L)_"int"(y)] ket(i) .
 $
 $T$表示时间排序。一个顶点耦合电子，另一个耦合μ子，两种分配给出相同的积分，抵消$1/2!$。电子和μ子流的矩阵元分别为
 $
-  j_e^mu(x)&=bar(u)(p_3) gamma^mu u(p_1)
-                 e^(i (p_3-p_1) dot.op x), \
-  j_mu^nu(y)&=bar(u)(p_4) gamma^nu u(p_2)
-                 e^(i (p_4-p_2) dot.op y).
+   j_e^mu(x) & =bar(u)(p_3) gamma^mu u(p_1)
+               e^(i (p_3-p_1) dot.op x), \
+  j_mu^nu(y) & =bar(u)(p_4) gamma^nu u(p_2)
+               e^(i (p_4-p_2) dot.op y).
 $
 每项含一个消灭入射粒子和产生出射粒子的矩阵元。两处光子场作收缩，在Feynman规范下得到光子传播子
 $
   bra(0) T[A_mu(x) A_nu(y)] ket(0)
-    = integral (upright(d)^4 k)/(2pi)^4
-       (-i eta_(mu nu))/(k^2+i epsilon) e^(-i k dot.op (x-y)).
+  = integral (upright(d)^4 k)/(2pi)^4
+  (-i eta_(mu nu))/(k^2+i epsilon) e^(-i k dot.op (x-y)).
 $
 令$U_e^mu=bar(u)(p_3)gamma^mu u(p_1)$，$U_mu^nu=bar(u)(p_4)gamma^nu u(p_2)$，代入二阶项即
 $
-  S_(f i)^((2))&=(i e)^2 integral (upright(d)^4 k)/(2pi)^4
-            U_e^mu (-i eta_(mu nu))/(k^2+i epsilon) U_mu^nu \
-    &quad times [integral upright(d)^4 x e^(i(p_3-p_1-k) dot.op x)]
-          [integral upright(d)^4 y e^(i(p_4-p_2+k) dot.op y)].
+  S_(f i)^((2)) & =(i e)^2 integral (upright(d)^4 k)/(2pi)^4
+                  U_e^mu (-i eta_(mu nu))/(k^2+i epsilon) U_mu^nu \
+                & quad times [integral upright(d)^4 x e^(i(p_3-p_1-k) dot.op x)]
+                  [integral upright(d)^4 y e^(i(p_4-p_2+k) dot.op y)].
 $
 两个顶点的时空积分分别给出$(2pi)^4 delta^((4))(p_3-p_1-k)$和$(2pi)^4 delta^((4))(p_4-p_2+k)$。若把动量转移方向取为从电子到μ子，则$q=p_1-p_3=p_4-p_2=-k$，传播子分母中的不变量为$t=q^2$。做掉$k$积分后，连通部分满足
 $
-  S_(f i)^((2)) &= i (2pi)^4 delta^((4))(p_3+p_4-p_1-p_2) cal(M), \
-  cal(M) &= e^2/(t+i epsilon)
-    [bar(u)(p_3)gamma^mu u(p_1)][bar(u)(p_4)gamma_mu u(p_2)].
+  S_(f i)^((2)) & = i (2pi)^4 delta^((4))(p_3+p_4-p_1-p_2) cal(M), \
+         cal(M) & = e^2/(t+i epsilon)
+                  [bar(u)(p_3)gamma^mu u(p_1)][bar(u)(p_4)gamma_mu u(p_2)].
 $
 两体散射在质心系中的微分截面为
 $
   (upright(d) sigma)/(upright(d) Omega)
-    = 1/(64 pi^2 s) (abs(bold(p)_f))/(abs(bold(p)_i)) abs(cal(M))^2,
-    quad s=(p_1+p_2)^2 .
+  = 1/(64 pi^2 s) (abs(bold(p)_f))/(abs(bold(p)_i)) abs(cal(M))^2,
+  quad s=(p_1+p_2)^2 .
 $
 对非极化实验，取初态自旋平均、末态自旋求和后的振幅平方。Feynman规则可以直接写出上述振幅的两个流和一个传播子。
 
@@ -842,7 +813,7 @@ $
 质量为$M$的散射中心提供静态中心势。忽略它的反冲，设入射粒子$a$的耦合为$g$，力心的耦合为$g_0$，媒介子质量为$m$。粒子的势能为$g phi(r)$，初末态用平面波近似。此段以$p_1,p_2$标记$a$的初、末动量，定义三动量转移$bold(q)=bold(p)_2-bold(p)_1$。最低阶Born近似给出
 $
   f(bold(q)) prop lr(⟨ psi_f | g phi | psi_i ⟩)
-       = g integral e^(i bold(q) dot.op bold(r)) phi(r) upright(d)^3 r .
+  = g integral e^(i bold(q) dot.op bold(r)) phi(r) upright(d)^3 r .
 $
 这里略去外态归一化与散射振幅的整体常数。平面波相位也可以取共轭约定，球对称势使Fourier变换在$bold(q)->-bold(q)$下不变。
 
@@ -853,11 +824,10 @@ $
 
 令$q_3=abs(bold(q))$，把极轴取在$bold(q)$方向，令$z=cos theta$。对方位角和极角积分，
 $
-  f(bold(q))
-    &=2pi g integral_0^infinity upright(d)r r^2 phi(r)
-                       integral_(-1)^1 upright(d)z e^(i q_3 r z) \
-    &=4pi g integral_0^infinity upright(d)r r^2 phi(r)
-         (sin(q_3 r))/(q_3 r).
+  f(bold(q)) & =2pi g integral_0^infinity upright(d)r r^2 phi(r)
+               integral_(-1)^1 upright(d)z e^(i q_3 r z) \
+             & =4pi g integral_0^infinity upright(d)r r^2 phi(r)
+               (sin(q_3 r))/(q_3 r).
 $
 有质量媒介子对应的Yukawa势和力程为
 $
@@ -865,10 +835,9 @@ $
 $
 代入后有
 $
-  f(bold(q))
-    &=g_0 g integral_0^infinity upright(d)r e^(-m r) (sin(q_3 r))/q_3 \
-    &=g_0 g/(2 i q_3) [1/(m-i q_3)-1/(m+i q_3)] \
-    &= (g_0 g)/(abs(bold(q))^2+m^2).
+  f(bold(q)) & =g_0 g integral_0^infinity upright(d)r e^(-m r) (sin(q_3 r))/q_3 \
+             & =g_0 g/(2 i q_3) [1/(m-i q_3)-1/(m+i q_3)] \
+             & = (g_0 g)/(abs(bold(q))^2+m^2).
 $
 取$m->0$恢复Coulomb势交换的$1/abs(bold(q))^2$因子。
 
@@ -883,7 +852,7 @@ $
 定义四动量转移$k=p_2-p_1=p_3-p_4$，得到
 $
   t=k^2=(E_2-E_1)^2-abs(bold(p)_2-bold(p)_1)^2
-       =(E_4-E_3)^2-abs(bold(p)_4-bold(p)_3)^2 .
+  =(E_4-E_3)^2-abs(bold(p)_4-bold(p)_3)^2 .
 $
 #figure(
   image("pic/ch5/qed2-relativistic-exchange.png", width: 35%),
@@ -899,14 +868,14 @@ $
 这里保留分母的动量依赖，按实际场的Feynman规则还要乘$i$因子、$i epsilon$处方和相应的自旋张量。静态极限$k^0 approx 0$给出$t approx -abs(bold(q))^2$，于是恢复Yukawa势的结果。散射截面或衰变宽度由全振幅的模平方与相空间共同决定。参见M. Thomson, _Modern Particle Physics_, §5.1。
 
 #block(breakable: false)[
-*思考题（单选）* 若图中1、2是质量相同的入射和出射粒子，四动量转移$t$满足
+  *思考题（单选）* 若图中1、2是质量相同的入射和出射粒子，四动量转移$t$满足
 
-- A. $t>0$
-- B. $t<0$
-- C. $t<=0$
-- D. 都有可能
+  - A. $t>0$
+  - B. $t<0$
+  - C. $t<=0$
+  - D. 都有可能
 
-答案为C。质量为$m_a>0$时，在$p_1$的静止系，$t=2m_a(m_a-E_2)<=0$，零转移时取等号。两个质量都为零的外动量也满足$t=-2 E_1 E_2(1-cos theta)<=0$。
+  答案为C。质量为$m_a>0$时，在$p_1$的静止系，$t=2m_a(m_a-E_2)<=0$，零转移时取等号。两个质量都为零的外动量也满足$t=-2 E_1 E_2(1-cos theta)<=0$。
 ]
 
 // QED2，第31–34页。
@@ -926,14 +895,14 @@ $
 电子和μ子的树图由两个电磁顶点与一条光子传播子组成，外态四动量固定时内线转移也随之固定。$m_gamma=0$，传播子的标量分母与$1/(-t)$同阶，振幅正比于$e^2$或$alpha$，最低阶截面正比于$alpha^2$。一个Feynman图给出微扰展开的一项。同一过程的多图振幅及各阶修正都可以有贡献，耦合小时高阶项通常受到额外耦合因子的抑制。
 
 #block(breakable: false)[
-*思考题（多选）* 关于某一个Feynman图，下列说法正确的是
+  *思考题（多选）* 关于某一个Feynman图，下列说法正确的是
 
-- A. 代表某个反应的全部跃迁振幅
-- B. 代表某个反应的部分跃迁振幅
-- C. 是$S$矩阵元按相互作用项进行微扰展开中的某一项
-- D. 如果耦合常数小，高阶Feynman图贡献较小
+  - A. 代表某个反应的全部跃迁振幅
+  - B. 代表某个反应的部分跃迁振幅
+  - C. 是$S$矩阵元按相互作用项进行微扰展开中的某一项
+  - D. 如果耦合常数小，高阶Feynman图贡献较小
 
-答案为B、C、D。D指微扰展开可用时按耦合常数计数的通常情形。
+  答案为B、C、D。D指微扰展开可用时按耦合常数计数的通常情形。
 ]
 
 // QED2，第35页。原 t 道说明误复制了 s 道的湮灭过程。
@@ -983,63 +952,60 @@ $s$是质心系总能量平方，$t$和$u$分别是直接与交叉四动量转�
 对电子和μ子，两顶点因子均为$+i e gamma^mu$。直接写出
 $
   i cal(M)
-    =[bar(u)(p_3)(i e gamma^mu)u(p_1)]
-    (-i eta_(mu nu))/(t+i epsilon)
-    [bar(u)(p_4)(i e gamma^nu)u(p_2)] .
+  =[bar(u)(p_3)(i e gamma^mu)u(p_1)]
+  (-i eta_(mu nu))/(t+i epsilon)
+  [bar(u)(p_4)(i e gamma^nu)u(p_2)] .
 $
 这与$S$矩阵二阶展开的连通振幅一致。略去离开$t=0$极点的$i epsilon$。非极化时，取入射两粒子自旋的$1/4$平均并对末态自旋求和，用完备性关系$sum_r u_r (p) bar(u)_r (p)=gamma^rho p_rho+m$。记
 $
-  T_(a b)^(mu nu)(m)
-    &= upright("tr")[(gamma^rho p_(a rho)+m) gamma^mu
-                     (gamma^lambda p_(b lambda)+m) gamma^nu] \
-    &=4[p_a^mu p_b^nu+p_a^nu p_b^mu-(p_a dot.op p_b-m^2)eta^(mu nu)] .
+  T_(a b)^(mu nu)(m) & = upright("tr")[(gamma^rho p_(a rho)+m) gamma^mu
+                         (gamma^lambda p_(b lambda)+m) gamma^nu] \
+                     & =4[p_a^mu p_b^nu+p_a^nu p_b^mu-(p_a dot.op p_b-m^2)eta^(mu nu)] .
 $
 那么
 $
   overline(abs(cal(M))^2)
-    =e^4/(4 t^2) T_31^(mu nu)(m_e) T_(42 mu nu)(m_mu) .
+  =e^4/(4 t^2) T_31^(mu nu)(m_e) T_(42 mu nu)(m_mu) .
 $
 在高能运动学中可忽略轻子质量时，迹收缩给出
 $
-  T_31^(mu nu)(0) T_(42 mu nu)(0)
-    &approx 32[(p_3 dot.op p_4)(p_1 dot.op p_2)
-            +(p_3 dot.op p_2)(p_1 dot.op p_4)] \
-    &approx 8(s^2+u^2), \
-  overline(abs(cal(M))^2) &approx 2 e^4 (s^2+u^2)/t^2 .
+  T_31^(mu nu)(0) T_(42 mu nu)(0) & approx 32[(p_3 dot.op p_4)(p_1 dot.op p_2)
+                                      +(p_3 dot.op p_2)(p_1 dot.op p_4)] \
+                                  & approx 8(s^2+u^2), \
+          overline(abs(cal(M))^2) & approx 2 e^4 (s^2+u^2)/t^2 .
 $
 质量修正的比较应使用质量平方，例如$s,-t >> m_e^2,m_mu^2$的区域可采用这一近似。详细自旋求和参见F. Halzen与A. D. Martin，_Quarks and Leptons_，第6章。
 
 在质心系的无质量近似下，各外粒子的能量均为$E$。以$theta$表示入射电子与出射电子的夹角，则
 $
-  s&=4E^2, \
-  t&approx -2 p_1 dot.op p_3=-2E^2(1-cos theta)
-     =-4E^2 sin^2(theta/2), \
-  u&approx -2 p_1 dot.op p_4=-2E^2(1+cos theta)
-     =-4E^2 cos^2(theta/2).
+  s & =4E^2, \
+  t & approx -2 p_1 dot.op p_3=-2E^2(1-cos theta)
+      =-4E^2 sin^2(theta/2), \
+  u & approx -2 p_1 dot.op p_4=-2E^2(1+cos theta)
+      =-4E^2 cos^2(theta/2).
 $
 这个角度约定与$t$道的前向极限$t->0$一致。代入得
 $
   overline(abs(cal(M))^2)
-     approx 2e^4 (1+cos^4(theta/2))/(sin^4(theta/2)) .
+  approx 2e^4 (1+cos^4(theta/2))/(sin^4(theta/2)) .
 $
 弹性散射有$abs(bold(p)_f)=abs(bold(p)_i)$，两种轻子可区分，于是
 $
-  (upright(d)sigma)/(upright(d)Omega)
-    &= 1/(64 pi^2 s) overline(abs(cal(M))^2) \
-    &approx e^4/(32 pi^2 s) (s^2+u^2)/t^2
-       = alpha^2/(2s)(s^2+u^2)/t^2 .
+  (upright(d)sigma)/(upright(d)Omega) & = 1/(64 pi^2 s) overline(abs(cal(M))^2) \
+                                      & approx e^4/(32 pi^2 s) (s^2+u^2)/t^2
+                                        = alpha^2/(2s)(s^2+u^2)/t^2 .
 $
 
 // QED2，第38–39页。
 #block(breakable: false)[
-*思考题（多选）* 电磁相互作用中每个顶点贡献的振幅正比于
+  *思考题（多选）* 电磁相互作用中每个顶点贡献的振幅正比于
 
-- A. $q^2$
-- B. $alpha$
-- C. $sqrt(alpha)$
-- D. $q$
+  - A. $q^2$
+  - B. $alpha$
+  - C. $sqrt(alpha)$
+  - D. $q$
 
-答案为C、D。这里$q$表示费米子的带符号电荷。固定其电荷数$z$时，有$q=z e=z sqrt(4 pi alpha)$。
+  答案为C、D。这里$q$表示费米子的带符号电荷。固定其电荷数$z$时，有$q=z e=z sqrt(4 pi alpha)$。
 ]
 
 #figure(
@@ -1068,7 +1034,10 @@ $d sigma / d Omega = (p_f / p_i) abs(cal(M)_(f i))^2 / (64 pi^2 s)$，其中无�
 
 固定初、末态的粒子种类和动量后，微扰展开的每一项由相应阶数的 Feynman 图给出。每幅图依 Feynman 规则给出一个分振幅，同一初、末态的分振幅应先相加。以电子在核电荷 $Z e$ 上的散射为例，树图振幅正比于 $e^2$，即 $alpha=e^2/(4 pi)$ 的领头阶（leading order，LO）。一个虚圈通常多出两个 QED 顶点，振幅正比于 $e^4$，即 $alpha^2$ 的次领头阶（next-to-leading order，NLO）。
 #figure(image("pic/ch5/qed3-expansion.png", width: 78%), caption: [给定电子–原子核散射初、末态的分振幅及其高阶图])
-#figure(image("pic/ch5/qed3-lo-nlo.png", width: 70%), caption: [领头树图和三类虚圈修正。(a) 光子真空极化，(b) 顶点修正，(c) 两侧的电子自能])
+#figure(
+  image("pic/ch5/qed3-lo-nlo.png", width: 70%),
+  caption: [领头树图和三类虚圈修正。(a) 光子真空极化，(b) 顶点修正，(c) 两侧的电子自能],
+)
 
 以 $u_i,u_f$ 分别表示入射、出射电子旋量，重核外源的电流为 $j^nu$。树级振幅是
 $
@@ -1082,12 +1051,12 @@ $
 $
 则一圈项写成
 $
-  i cal(M)_("vp") &=
-    (i e overline(u)_f gamma^mu u_i) D_(mu a)(q)
-    I^(a b)(q) D_(b nu)(q) (-i j^nu(q)), \
-  I^(a b)(q) &=
-    -integral (d^4 p)/(2 pi)^4
-    upright("tr")[ (i e gamma^a) S_F(p) (i e gamma^b) S_F(p-q)].
+  i cal(M)_("vp") & =
+                    (i e overline(u)_f gamma^mu u_i) D_(mu a)(q)
+                    I^(a b)(q) D_(b nu)(q) (-i j^nu(q)), \
+       I^(a b)(q) & =
+                    -integral (d^4 p)/(2 pi)^4
+                    upright("tr")[ (i e gamma^a) S_F(p) (i e gamma^b) S_F(p-q)].
 $
 圈上反向携带 $q-p$ 的线，若按费米子流定向，传播子中的动量为 $p-q$。规范不变性要求光子二维点函数对 $q$ 横向。按这里的符号约定，圈张量正比于 $-i(q^2 eta^(a b)-q^a q^b) I(q^2)$。夹在守恒电流之间时只剩下 $-i q^2 eta^(a b)I(q^2)$ 一项。
 #figure(image("pic/ch5/qed3-loop-integrand.png", width: 32%), caption: [真空极化图中的传播子、顶点和动量标记])
@@ -1097,13 +1066,13 @@ $
   I(q^2) =
   alpha/(3 pi) integral_(m^2)^(M^2) (d p^2)/p^2
   - (2 alpha)/pi integral_0^1 d z z(1-z)
-    ln(1 - (q^2 z(1-z))/m^2 - i epsilon).
+  ln(1 - (q^2 z(1-z))/m^2 - i epsilon).
 $
 当 $M arrow infinity$，第一项对数紫外发散。对类空动量 $-q^2 ≫ m^2$，保留主对数有
 $I(q^2) approx alpha/(3 pi) ln(M^2/(-q^2))$。对 $abs(q^2) ≪ m^2$ 则展开参数积分，
 $
   I(q^2) = alpha/(3 pi) ln(M^2/m^2)
-           + alpha/(15 pi) q^2/m^2 + O((q^2/m^2)^2).
+  + alpha/(15 pi) q^2/m^2 + O((q^2/m^2)^2).
 $
 这两个近似适用于各自的动量区域。$M$ 也常记为 $Lambda$，引入它是为了暂时保留有限的积分表达式。
 
@@ -1111,11 +1080,11 @@ $
 
 对静止重核，取 $j^0(q)=Z e$，$bold(j)=bold(0)$。树图和真空极化相加，在低动量展开中得到
 $
-  i cal(M) &= (i e overline(u)_f gamma_0 u_i) (-i/q^2)
-     [1-alpha/(3 pi) ln(M^2/m^2)-alpha/(15 pi) q^2/m^2+O(e^4)](-i Z e), \
-  e_R &equiv e [1-e^2/(12 pi^2) ln(M^2/m^2)]^(1/2), \
-  i cal(M) &= (i e_R overline(u)_f gamma_0 u_i) (-i/q^2)
-    [1-e_R^2/(60 pi^2) q^2/m^2](-i Z e_R).
+  i cal(M) & = (i e overline(u)_f gamma_0 u_i) (-i/q^2)
+             [1-alpha/(3 pi) ln(M^2/m^2)-alpha/(15 pi) q^2/m^2+O(e^4)](-i Z e), \
+       e_R & equiv e [1-e^2/(12 pi^2) ln(M^2/m^2)]^(1/2), \
+  i cal(M) & = (i e_R overline(u)_f gamma_0 u_i) (-i/q^2)
+             [1-e_R^2/(60 pi^2) q^2/m^2](-i Z e_R).
 $
 上式略去更高阶的 $q^2/m^2$ 和圈图项。用测量确定的 $e_R$ 表达结果后，对数发散进入裸参数和重整化参数之间的关系。去除正则化截断是逐阶进行的极限，平方根式本身是有限阶表达式。
 
@@ -1127,7 +1096,10 @@ $
   (i e overline(u)_mu gamma^nu u_mu),
 $
 把各端裸电荷换成 $e_R$ 可吸收真空极化的共同紫外因子，剩余有限部分依赖于动量。电子和μ子带同量电荷，测量也检验这一普适性。
-#figure(image("pic/ch5/qed3-lepton-polarization.png", width: 43%), caption: [电子–μ子散射的真空极化图，可在光子线上插入其他带电费米子圈])
+#figure(
+  image("pic/ch5/qed3-lepton-polarization.png", width: 43%),
+  caption: [电子–μ子散射的真空极化图，可在光子线上插入其他带电费米子圈],
+)
 
 Ward–Takahashi 恒等式给出 $Z_1=Z_2$。$Z_1$ 来自顶点，$Z_2$ 来自费米子场。两者对电荷重整化的紫外因子逐阶抵消，最终电荷重整化由光子场因子 $Z_3$ 决定。顶点和自能修正仍可各自含有紫外项、有限项或红外项。
 
@@ -1151,7 +1123,7 @@ $
 电子自能 $Sigma(p)$ 插入前后的传播子满足
 $
   i/(gamma^a p_a-m_0) arrow i/(gamma^a p_a-m_0-Sigma(p))
-    approx Z_2 i/(gamma^a p_a-m),
+  approx Z_2 i/(gamma^a p_a-m),
   quad m=m_0+delta m.
 $
 例如在入射电子腿上，截肢和取极点留数之前的自能插入形式是
@@ -1163,7 +1135,7 @@ $
 其中 $S_0(p_1)=i/(gamma^a (p_1)_a-m_0+i epsilon)$。外线传播子有极点，须先按留数处理再取在壳极限；另一侧的自能插入也要计入。相应的场强因子为
 $
   Z_2 approx 1-alpha/(2 pi)
-    (ln(Lambda^2/m^2)+2 ln(m_gamma/m)+dots).
+  (ln(Lambda^2/m^2)+2 ln(m_gamma/m)+dots).
 $
 #figure(image("pic/ch5/qed3-self-energy.png", width: 31%), caption: [入射与出射电子线各自的自能插入])
 
@@ -1202,7 +1174,10 @@ $
   quad a_e equiv (g_e-2)/2=alpha/(2 pi).
 $
 $alpha/(2 pi)$ 是 Schwinger 的最低阶 QED 修正。原讲义第11–12页将 $a_l$ 的系数误写成 $alpha/pi$，该系数对应的是 $g_l-2$。早期结果曾将理论 $a_e=(1 159 655.4 plus.minus 3.3) times 10^(-9)$ 和实验 $a_e=(1 159 657.7 plus.minus 3.5) times 10^(-9)$ 比较，两者在当时精度内一致。
-#figure(image("pic/ch5/qed3-schwinger.png", width: 49%), caption: [Schwinger 墓碑上刻有最低阶反常磁矩系数 $alpha/(2 pi)$])
+#figure(
+  image("pic/ch5/qed3-schwinger.png", width: 49%),
+  caption: [Schwinger 墓碑上刻有最低阶反常磁矩系数 $alpha/(2 pi)$],
+)
 
 // 第12–13页。2020 年理论白皮书与 Fermilab 最终实验各自按版本注明。
 === μ子的 $g-2$
@@ -1211,33 +1186,39 @@ $alpha/(2 pi)$ 是 Schwinger 的最低阶 QED 修正。原讲义第11–12页将
 $
   a_l^(("NP")) tilde.op c m_l^2/Lambda_("NP")^2,
   quad (Delta a_mu^(("NP")))/(Delta a_e^(("NP"))) tilde.op
-   (m_mu/m_e)^2 approx 207^2 approx 4.3 times 10^4.
+  (m_mu/m_e)^2 approx 207^2 approx 4.3 times 10^4.
 $
 最低阶有 $a_l=alpha/(2 pi)+a_l^(("NP"))+dots$，这解释了μ子磁矩对这类新物理的灵敏度。精密预言还包括更高圈的 QED 贡献、含其他轻子的圈、强子贡献和电弱贡献。以电子的展开为例，
 $
-  g_e/2 &= 1+C_2 (alpha/pi)+C_4 (alpha/pi)^2+C_6 (alpha/pi)^3 \
-        &quad + C_8 (alpha/pi)^4+C_10 (alpha/pi)^5
+  g_e/2 & = 1+C_2 (alpha/pi)+C_4 (alpha/pi)^2+C_6 (alpha/pi)^3 \
+        & quad + C_8 (alpha/pi)^4+C_10 (alpha/pi)^5
           + a_(mu tau)+a_("hadronic")+a_("EW").
 $
 $a_(mu tau)$ 表示质量依赖的其他轻子圈项。五圈 QED 对应 $alpha^5$，也称按电荷 $e$ 展开的第十阶；同一阶通常包含多幅 Feynman 图。
-#figure(image("pic/ch5/qed3-anomaly-corrections.png", width: 90%), caption: [电子反常磁矩的高阶 QED、其他轻子圈、电弱和强子修正示意])
+#figure(
+  image("pic/ch5/qed3-anomaly-corrections.png", width: 90%),
+  caption: [电子反常磁矩的高阶 QED、其他轻子圈、电弱和强子修正示意],
+)
 
 2020 年 Muon $g-2$ Theory Initiative 白皮书将五圈 QED、依赖 $e^+e^- arrow "hadrons"$ 数据的强子真空极化、电弱修正及格点 QCD 等输入结合，得到当时的标准模型预言
 $
-  a_mu^(("SM")) &= a_mu^(("QED"))+a_mu^(("EW"))
-    +a_mu^(("HVP, LO"))+a_mu^(("HVP, NLO"))+a_mu^(("HVP, NNLO")) \
-    &quad +a_mu^(("HLbL"))+a_mu^(("HLbL, NLO")) \
-    &= 116 591 810(43) times 10^(-11).
+  a_mu^(("SM")) & = a_mu^(("QED"))+a_mu^(("EW"))
+                  +a_mu^(("HVP, LO"))+a_mu^(("HVP, NLO"))+a_mu^(("HVP, NNLO")) \
+                & quad +a_mu^(("HLbL"))+a_mu^(("HLbL, NLO")) \
+                & = 116 591 810(43) times 10^(-11).
 $
 其中 HVP 为强子真空极化，HLbL 为强子光–光散射。#link("https://arxiv.org/abs/2006.04822")[T. Aoyama 等，Physics Reports 887 (2020), 1–166]。
-#figure(image("pic/ch5/qed3-muon-sm.png", width: 100%), caption: [μ子反常磁矩中高阶 QED、强子真空极化和强子光–光散射贡献的代表图组])
+#figure(
+  image("pic/ch5/qed3-muon-sm.png", width: 100%),
+  caption: [μ子反常磁矩中高阶 QED、强子真空极化和强子光–光散射贡献的代表图组],
+)
 
 Fermilab 实验的全部运行数据合并给出
 $
   a_mu^(("FNAL")) =
   (116 592 070.5 plus.minus 11.4_"stat."
-                 plus.minus 9.1_"syst."
-                 plus.minus 2.1_"ext.") times 10^(-11).
+    plus.minus 9.1_"syst."
+    plus.minus 2.1_"ext.") times 10^(-11).
 $
 三项误差分别来自统计、实验系统效应和外部常数。该数值是 Fermilab 实验的最终组合值。#link("https://arxiv.org/abs/2606.17323")[Muon $g-2$ Collaboration，最终测量报告]。
 相同的结果写作 $116 592 0705(148) times 10^(-12)$，加入 Brookhaven 结果后的实验世界平均为 $116 592 0715(145) times 10^(-12)$。#link("https://muon-g-2.fnal.gov/result2025.pdf")[Fermilab 2025 年 Run 1–6 公布结果]。
@@ -1251,25 +1232,31 @@ $
 
 电荷和质量是 QED 中需要由实验输入确定的参数，场强也需要相应的重整化。光子自能可在传播子上重复插入，其几何级数给出随动量变化的等效电荷。设 $e_0$ 为裸电荷，$alpha_0=e_0^2/(4 pi)$。在扣除点 $q^2=-mu^2$，
 $
-  e(mu^2)&=e_0 [1+e_0^2 A_1(mu^2)+e_0^4 A_2(mu^2)+dots] \
-          &=e_0 [1-1/2 I(-mu^2)+O(e_0^4)], \
-  e^2(K^2)&approx e_0^2/(1+I(q^2)),
-  quad K^2 equiv abs(q^2).
+   e(mu^2) & =e_0 [1+e_0^2 A_1(mu^2)+e_0^4 A_2(mu^2)+dots] \
+           & =e_0 [1-1/2 I(-mu^2)+O(e_0^4)], \
+  e^2(K^2) & approx e_0^2/(1+I(q^2)),
+             quad K^2 equiv abs(q^2).
 $
 这里的 $alpha_0$ 表示裸参数，后文的 $alpha(0)$ 表示零动量转移处的物理耦合。
-#figure(image("pic/ch5/qed3-effective-charge.png", width: 65%), caption: [在参考尺度 $mu$ 上把光子自能圈重求和，$e_0$ 为裸电荷，$e$ 为测得的重整化电荷])
-#figure(image("pic/ch5/qed3-effective-coupling.png", width: 82%), caption: [有效电磁耦合与树图、顶点圈和真空极化圈的关系。电荷紫外因子的确定仍需合并电子场修正])
+#figure(
+  image("pic/ch5/qed3-effective-charge.png", width: 65%),
+  caption: [在参考尺度 $mu$ 上把光子自能圈重求和，$e_0$ 为裸电荷，$e$ 为测得的重整化电荷],
+)
+#figure(
+  image("pic/ch5/qed3-effective-coupling.png", width: 82%),
+  caption: [有效电磁耦合与树图、顶点圈和真空极化圈的关系。电荷紫外因子的确定仍需合并电子场修正],
+)
 
 只含电子圈时，类空高能近似取
 $
-  Pi(K^2)&=1/(3 pi) ln(K^2/M^2), \
-  alpha(K^2)&=alpha_0/(1-alpha_0 Pi(K^2)), quad
-  alpha^(-1)(K^2) approx alpha_0^(-1)-Pi(K^2).
+     Pi(K^2) & =1/(3 pi) ln(K^2/M^2), \
+  alpha(K^2) & =alpha_0/(1-alpha_0 Pi(K^2)), quad
+               alpha^(-1)(K^2) approx alpha_0^(-1)-Pi(K^2).
 $
 把它与参考点 $K^2=mu^2$ 的实验输入相减，
 $
   alpha^(-1)(K^2)-alpha^(-1)(mu^2)
-     approx Pi(mu^2)-Pi(K^2)=-1/(3 pi) ln(K^2/mu^2), \
+  approx Pi(mu^2)-Pi(K^2)=-1/(3 pi) ln(K^2/mu^2), \
   alpha(K^2) approx alpha(mu^2)/(1-alpha(mu^2)/(3 pi) ln(K^2/mu^2)).
 $
 两个尺度之间的变化消去了任意截断 $M$。$mu$ 具有能量量纲，是约定选取的扣除尺度；需从实验确定的是该尺度上的耦合 $alpha(mu^2)$，或与它等价的边界条件。其他基本相互作用的重整化耦合也随尺度跑动，各自由相应理论确定变化规律。
@@ -1290,14 +1277,14 @@ $
 
 在一个活跃味数固定的尺度区间内，用 $z_f$ 代替单一电子圈的因子 $1$。求和中 $Q_f$ 以 $e$ 为单位，轻子的色重数为 $1$，夸克为 $3$。领头对数下，
 $
-  z_f&=sum_f N_(c,f) Q_f^2, \
-  alpha(K^2)&approx alpha(mu^2)/(1-z_f alpha(mu^2)/(3 pi) ln(K^2/mu^2)), \
-  alpha^(-1)(K^2)&approx alpha^(-1)(mu^2)-z_f/(3 pi) ln(K^2/mu^2).
+              z_f & =sum_f N_(c,f) Q_f^2, \
+       alpha(K^2) & approx alpha(mu^2)/(1-z_f alpha(mu^2)/(3 pi) ln(K^2/mu^2)), \
+  alpha^(-1)(K^2) & approx alpha^(-1)(mu^2)-z_f/(3 pi) ln(K^2/mu^2).
 $
 $K>2m_f$ 可用作计入该费米子的粗略判据。例如 $10 "GeV"<K<100 "GeV"$ 时，
 $
   z_f=3_"leptons"+3 (4/9) times 2_(u,c)+3 (1/9) times 3_(d,s,b)
-     =20/3 approx 6.67.
+  =20/3 approx 6.67.
 $
 #figure(image("pic/ch5/qed3-active-loops.png", width: 33%), caption: [真空极化中的其他带电轻子及夸克圈])
 
@@ -1322,7 +1309,10 @@ $
 === 正负电子对撞机上的测量
 
 在正负电子对撞机上，$s$ 道湮灭 $e^-+e^+ arrow f^-+f^+$ 的虚光子有 $q^2=s>0$，可用费米子对产生截面检验类时跑动。Bhabha 弹性散射的 $t$ 道虚光子有 $q^2=t<0$，用它的角分布可检验类空跑动。
-#figure(image("pic/ch5/qed3-timelike.png", width: 85%), caption: [费米子对产生的 $s$ 道树图以及插入一圈、多圈的光子真空极化图])
+#figure(
+  image("pic/ch5/qed3-timelike.png", width: 85%),
+  caption: [费米子对产生的 $s$ 道树图以及插入一圈、多圈的光子真空极化图],
+)
 
 在 $Z$ 质量处，Burkhardt 与 Pietrzyk 于 2001 年根据 $e^+ e^- arrow "hadrons"$ 截面做色散积分，评估了五味强子真空极化，得到 $alpha^(-1)(M_Z^2)=128.936 plus.minus 0.046$。该历史值来自色散评估。OPAL 在 LEP 用高于 $Z$ 共振的费米子对测量检验跑动，图中的 OPAL 点位于该较高能区。#link("https://www.sciencedirect.com/science/article/abs/pii/S0370269301003938")[Burkhardt 与 Pietrzyk，2001]；#link("https://arxiv.org/abs/hep-ex/9708024")[OPAL 的费米子对测量]。
 #figure(
@@ -1330,8 +1320,7 @@ $
     columns: (1fr, 1fr),
     gutter: 0.8em,
     align: center + horizon,
-    image("pic/ch5/qed3-timelike-data.png", width: 98%),
-    image("pic/ch5/qed3-spacelike-data.png", width: 98%),
+    image("pic/ch5/qed3-timelike-data.png", width: 98%), image("pic/ch5/qed3-spacelike-data.png", width: 98%),
   ),
   caption: [不同对撞实验抽取的 $alpha^(-1)$。左为类时数据，包含 PEP、DORIS、PETRA、TOPAZ、TRISTAN 与 OPAL；右为类空 Bhabha 散射数据。实验随能标的趋势和 QED 跑动一致],
 )
@@ -1349,21 +1338,20 @@ $
 // 第27–32页。M. Thomson, Modern Particle Physics, 第6章；曾谨言《量子力学（卷 II）》第304–314页。
 === $e^+e^- arrow mu^+mu^-$ 的树级截面
 
-正负电子对撞可以产生丰富的共振态，也可用来精确测量轻子对过程。考虑 $e^-+e^+ arrow mu^-+mu^+$ 的单光子交换贡献，虚光子为 $J^(P C)=1^(--) $。令 $theta$ 为质心系中 $mu^+$ 与 $e^-$ 的夹角，$p_i,p_f$ 为入射与出射三动量的模。取 $s ≫ m_e^2,m_mu^2$ 时，$p_f approx p_i$。二体微分截面与自旋求和为
+正负电子对撞可以产生丰富的共振态，也可用来精确测量轻子对过程。考虑 $e^-+e^+ arrow mu^-+mu^+$ 的单光子交换贡献，虚光子为 $J^(P C)=1^(--)$。令 $theta$ 为质心系中 $mu^+$ 与 $e^-$ 的夹角，$p_i,p_f$ 为入射与出射三动量的模。取 $s ≫ m_e^2,m_mu^2$ 时，$p_f approx p_i$。二体微分截面与自旋求和为
 $
-  d sigma / d Omega_f
-   &=(1/((8 pi)^2 s)) (p_f/p_i)
-     overline(sum)_("initial") sum_("final") abs(cal(M)_(f i))^2 \
-   &approx 1/((8 pi)^2 s) 1/4 sum_("spin") abs(cal(M)_(f i))^2, \
-  1/4 sum_("spin") abs(cal(M)_(f i))^2
-   &= (4 pi alpha)^2 (1+cos^2 theta), \
-  d sigma / d Omega &=alpha^2/(4 s)(1+cos^2 theta).
+                   d sigma / d Omega_f & =(1/((8 pi)^2 s)) (p_f/p_i)
+                                         overline(sum)_("initial") sum_("final") abs(cal(M)_(f i))^2 \
+                                       & approx 1/((8 pi)^2 s) 1/4 sum_("spin") abs(cal(M)_(f i))^2, \
+  1/4 sum_("spin") abs(cal(M)_(f i))^2 & = (4 pi alpha)^2 (1+cos^2 theta), \
+                     d sigma / d Omega & =alpha^2/(4 s)(1+cos^2 theta).
 $
 #figure(
   grid(
-    columns: (1fr, 1fr), gutter: 1em, align: center + horizon,
-    image("pic/ch5/qed3-muon-pair.png", width: 94%),
-    image("pic/ch5/qed3-muon-angle.png", width: 94%),
+    columns: (1fr, 1fr),
+    gutter: 1em,
+    align: center + horizon,
+    image("pic/ch5/qed3-muon-pair.png", width: 94%), image("pic/ch5/qed3-muon-angle.png", width: 94%),
   ),
   caption: [左为正负电子湮灭到μ子对的单虚光子树图。右为质心系散射角的定义],
 )
@@ -1376,7 +1364,10 @@ $
 === 螺旋度与角分布
 
 在无质量近似中，矢量耦合选择正负电子螺旋度相反的初态 $L R$ 或 $R L$。两粒子沿相反方向运动，故其沿共同轴的自旋投影同向。若以 $e^+$ 运动方向为初态轴，产生的虚光子对应 $m=+1$ 或 $m=-1$。类似地，取 $mu^+$ 运动方向为末态轴，$m'=+1$ 或 $m'=-1$。四种允许的初态和末态组合各在相应的正交自旋态中，以各自的振幅平方计入非极化截面。
-#figure(image("pic/ch5/qed3-muon-helicity.png", width: 72%), caption: [矢量顶点允许的四种螺旋度组合，$L R arrow L R$、$L R arrow R L$、$R L arrow L R$ 和 $R L arrow R L$])
+#figure(
+  image("pic/ch5/qed3-muon-helicity.png", width: 72%),
+  caption: [矢量顶点允许的四种螺旋度组合，$L R arrow L R$、$L R arrow R L$、$R L arrow L R$ 和 $R L arrow R L$],
+)
 
 不同投影轴之间的振幅正比于自旋一的 Wigner 小 $d$ 矩阵元。若两轴均沿正粒子方向，旋转角 $chi=pi-theta$。矩阵元为
 $
@@ -1386,8 +1377,8 @@ $
 换用 $e^-$ 定义的入射轴会交换两类组合，角因子模方求和仍与 $1+cos^2 theta$ 成正比。初态四种自旋组合整体取 $1/4$ 平均。这一角分布也适用于高能极限下通过矢量光子产生的其他自旋 $1/2$ 费米子对。对μ子对，积分后得到
 $
   sigma(e^+e^- arrow mu^+mu^-)
-    = (4 pi)/3 alpha^2/s
-    approx (86.8 "nb")/(s/"GeV"^2).
+  = (4 pi)/3 alpha^2/s
+  approx (86.8 "nb")/(s/"GeV"^2).
 $
 数值系数使用低能精细结构常数；精密的高能截面还计入 $alpha$ 跑动和电弱贡献。
 
@@ -1395,7 +1386,10 @@ $
 === 正负电子湮灭的强子截面
 
 $e^-+e^+ arrow "hadrons"$ 的总强子截面随质心能量呈现丰富的共振峰，例如 $rho,omega,phi,J\/psi,psi',Upsilon,Z$。远离峰区，连续谱总体随 $1/s$ 下降，而开启新的强子或夸克产生通道时，相对于 $mu^+mu^-$ 的比值呈阶跃式变化。
-#figure(image("pic/ch5/qed3-hadrons.png", width: 97%), caption: [正负电子湮灭的强子截面。虚线为约 $87 "nb"/(s/"GeV"^2)$ 的μ子对截面参照线])
+#figure(
+  image("pic/ch5/qed3-hadrons.png", width: 97%),
+  caption: [正负电子湮灭的强子截面。虚线为约 $87 "nb"/(s/"GeV"^2)$ 的μ子对截面参照线],
+)
 
 // 第34–35页。L3 的 198 GeV 图是 189–209 GeV 数据的展示。
 === 类空 Bhabha 散射
@@ -1408,15 +1402,19 @@ $
 $t$ 道交换对角分布尤其是前向区域很重要，$s$ 道及其相干干涉也应在精密计算中考虑。图示重复插入真空极化圈，用 $alpha(t)$ 改写截面中相应的电磁耦合。
 #figure(
   grid(
-    columns: (1fr, 1.75fr), gutter: 0.7em, align: center + horizon,
-    image("pic/ch5/qed3-bhabha-angle.png", width: 100%),
-    image("pic/ch5/qed3-bhabha-polarization.png", width: 100%),
+    columns: (1fr, 1.75fr),
+    gutter: 0.7em,
+    align: center + horizon,
+    image("pic/ch5/qed3-bhabha-angle.png", width: 100%), image("pic/ch5/qed3-bhabha-polarization.png", width: 100%),
   ),
   caption: [Bhabha 散射的电子散射角定义，以及 $t$ 道光子树图与真空极化图],
 )
 
 LEP 的 L3 实验选取 $sqrt(s)=189$–$209 "GeV"$ 的 Bhabha 事件，远离 $s$ 道 $Z$ 共振，达到 $1800 "GeV"^2 < -t < 21600 "GeV"^2$ 的动量转移范围。图以 $sqrt(s)=198 "GeV"$ 展示 $abs(cos theta)$ 的折叠角分布，相当于将两半球折到 $0 degree$–$90 degree$。实验数据支持由真空极化引起的 $alpha$ 跑动。#link("https://arxiv.org/abs/hep-ex/0507078")[L3 Collaboration 的大动量转移测量]。
-#figure(image("pic/ch5/qed3-l3-bhabha.png", width: 45%), caption: [L3 的 $dif sigma\/dif abs(cos theta)$ 角分布。实线为含跑动 $alpha$ 的标准模型计算，点线固定 $alpha=1/137.04$])
+#figure(
+  image("pic/ch5/qed3-l3-bhabha.png", width: 45%),
+  caption: [L3 的 $dif sigma\/dif abs(cos theta)$ 角分布。实线为含跑动 $alpha$ 的标准模型计算，点线固定 $alpha=1/137.04$],
+)
 
 // 第36页为备用页分隔；第37–50页的补充材料合编于本节。
 == 交叉、反粒子与场论补充 <qed-complements>
@@ -1426,14 +1424,14 @@ LEP 的 L3 实验选取 $sqrt(s)=189$–$209 "GeV"$ 的 Bhabha 事件，远离 $
 
 对 $a+b arrow c+d$，四动量守恒给出
 $
-  s&=(p_a+p_b)^2=(p_c+p_d)^2 \
-   &=(E_a+E_b)^2-abs(bold(p)_a+bold(p)_b)^2
-    =(E_c+E_d)^2-abs(bold(p)_c+bold(p)_d)^2, \
-  t&=(p_c-p_a)^2=(p_d-p_b)^2 \
-   &=(E_c-E_a)^2-abs(bold(p)_c-bold(p)_a)^2
-    =(E_d-E_b)^2-abs(bold(p)_d-bold(p)_b)^2, \
-  u&=(p_a-p_d)^2=(p_b-p_c)^2, \
-  s+t+u&=m_a^2+m_b^2+m_c^2+m_d^2.
+      s & =(p_a+p_b)^2=(p_c+p_d)^2 \
+        & =(E_a+E_b)^2-abs(bold(p)_a+bold(p)_b)^2
+          =(E_c+E_d)^2-abs(bold(p)_c+bold(p)_d)^2, \
+      t & =(p_c-p_a)^2=(p_d-p_b)^2 \
+        & =(E_c-E_a)^2-abs(bold(p)_c-bold(p)_a)^2
+          =(E_d-E_b)^2-abs(bold(p)_d-bold(p)_b)^2, \
+      u & =(p_a-p_d)^2=(p_b-p_c)^2, \
+  s+t+u & =m_a^2+m_b^2+m_c^2+m_d^2.
 $
 所以在给定外线质量的二体反应中只有两个独立的 Lorentz 标量，可选 $s,t$。固定外线自旋时还须保留相应自旋指标。散射区中 $s>=0$，弹性散射的 $t<=0$。两过程的振幅可通过将一条外线移到反应式的另一边并以反粒子代替，作解析延拓联系。举例来说，
 $
@@ -1450,7 +1448,10 @@ $
 === Compton 散射、传播子与反粒子
 
 在 $e^-(p)+gamma(k) arrow e^-(p')+gamma(k')$ 的 Compton 散射中，两个 QED 顶点沿电子线有两种排列。入射电子先吸收入射光子的图含动量 $p+k$ 的电子传播子，分母为 $s-m^2+i epsilon$。先发射出射光子的图含动量 $p-k'$ 的电子传播子，分母为 $u-m^2+i epsilon$。第40、42–43页以 $t$ 道称呼第二张图，用的是交换图的示意名称。按上述 Mandelstam 定义，该图走 $u$ 道。
-#figure(image("pic/ch5/qed3-compton.png", width: 66%), caption: [Compton 散射的两个电子交换树图，分别为 (a) $s$ 道和 (b) $u$ 道])
+#figure(
+  image("pic/ch5/qed3-compton.png", width: 66%),
+  caption: [Compton 散射的两个电子交换树图，分别为 (a) $s$ 道和 (b) $u$ 道],
+)
 
 *画图题*　画出 $e^+e^- arrow gamma gamma$ 和 $gamma gamma arrow e^+e^-$ 的 Feynman 图。
 
@@ -1461,27 +1462,33 @@ $
   t'_B=gamma_("boost")(t_B-beta_("boost")x_B), quad
   t'_A=gamma_("boost")(t_A-beta_("boost")x_A), \
   Delta t'=gamma_("boost")(Delta t-beta_("boost")Delta x)
-           =gamma_("boost")Delta t(1-beta_("boost") beta), \
+  =gamma_("boost")Delta t(1-beta_("boost") beta), \
   beta=Delta x/Delta t, quad abs(beta_("boost"))<1.
 $
 类时间隔中 $abs(beta)<1$，$Delta t'$ 与 $Delta t$ 同号。类空间隔中 $abs(beta)>1$，可选速度使 $beta_("boost") beta>1$ 而交换两事件的时间先后。以 $beta>1$ 为例，可取 $1/beta < beta_("boost") < 1$。两种时间排序都在时间有序传播子中出现，一个粒子的反时间排序部分可以用反粒子的正时间排序来表示。
-#figure(image("pic/ch5/qed3-compton-cones.png", width: 95%), caption: [同一拓扑中的顶点间隔。(a) 顶点 $B$ 在 $A$ 的未来光锥内；(b) 两顶点类空；(c) Lorentz boost 可交换类空两顶点的时间顺序])
+#figure(
+  image("pic/ch5/qed3-compton-cones.png", width: 95%),
+  caption: [同一拓扑中的顶点间隔。(a) 顶点 $B$ 在 $A$ 的未来光锥内；(b) 两顶点类空；(c) Lorentz boost 可交换类空两顶点的时间顺序],
+)
 
 实粒子的运动学给出 $E^2-bold(p)^2=gamma^2(1-beta^2)m_0^2=m_0^2$。虚传播子的 $q^2=E_V^2-bold(p)_V^2$ 则可为负，且与某对顶点的坐标间隔属于不同的变量。类空间隔下传播函数可非零。$Delta x/Delta t$ 是顶点连线的斜率，内部线不定义超光速粒子轨迹；可观测的局域物理量在类空间隔满足微因果性。
 
 相对论性量子场中的粒子和反粒子可以对应不同态，也可互为同一态。这个结论同时适用于费米子和玻色子。光子和 $Z$ 为自身的反粒子，$W^+$ 与 $W^-$ 互为反粒子。八个胶子的色空间可选两个对角方向和六个非对角方向，在色流基底下后六个构成三对共轭颜色组合。
-#figure(image("pic/ch5/qed3-boson-propagation.png", width: 73%), caption: [同一 $t$ 道光子交换的两种画法，传播线的弯折方向可自由重画])
+#figure(
+  image("pic/ch5/qed3-boson-propagation.png", width: 73%),
+  caption: [同一 $t$ 道光子交换的两种画法，传播线的弯折方向可自由重画],
+)
 
 // 第45–46页；Griffiths, Introduction to Elementary Particles, Ch. 10。
 === 外场、协变导数和 Euler–Lagrange 方程
 
 可将电磁势拆为动力学场 $A_mu$ 和其他源产生的给定外场 $B_mu$。以带符号的电荷 $q_e$ 表示耦合（电子 $q_e=-e$），Dirac 场及其伴随旋量为 $psi$、$overline(psi)=psi^dagger gamma^0$，协变导数和 Lagrangian 密度为
 $
-  D_mu&=partial_mu+i q_e(A_mu+B_mu), \
-  cal(L)&=i overline(psi) gamma^mu partial_mu psi
-          -q_e overline(psi) gamma^mu (A_mu+B_mu) psi
-          -m overline(psi) psi-1/4 F_(mu nu)F^(mu nu) \
-        &=overline(psi)(i gamma^mu D_mu-m)psi-1/4 F_(mu nu)F^(mu nu).
+    D_mu & =partial_mu+i q_e(A_mu+B_mu), \
+  cal(L) & =i overline(psi) gamma^mu partial_mu psi
+           -q_e overline(psi) gamma^mu (A_mu+B_mu) psi
+           -m overline(psi) psi-1/4 F_(mu nu)F^(mu nu) \
+         & =overline(psi)(i gamma^mu D_mu-m)psi-1/4 F_(mu nu)F^(mu nu).
 $
 四项分别给出物质场动能、与规范场的耦合、物质场质量、动力学规范场的动能。取 $F^(mu nu)=partial^mu A^nu-partial^nu A^mu=-F^(nu mu)$，在度规 $(+,-,-,-)$ 下，
 $
@@ -1498,11 +1505,11 @@ $
 $
 独立变分 $overline(psi)$、$psi$ 与 $A_nu$，得到带外场的 Dirac 方程、其伴随方程与非齐次 Maxwell 方程，
 $
-  0 &= i gamma^mu partial_mu psi
-     - q_e gamma^mu(A_mu+B_mu)psi - m psi, \
-  0 &= i (partial_mu overline(psi)) gamma^mu
-     + q_e overline(psi)gamma^mu(A_mu+B_mu) +m overline(psi), \
-  partial_mu F^(mu nu) &= q_e overline(psi)gamma^nu psi equiv j^nu=(rho,bold(j)).
+                     0 & = i gamma^mu partial_mu psi
+                         - q_e gamma^mu(A_mu+B_mu)psi - m psi, \
+                     0 & = i (partial_mu overline(psi)) gamma^mu
+                         + q_e overline(psi)gamma^mu(A_mu+B_mu) +m overline(psi), \
+  partial_mu F^(mu nu) & = q_e overline(psi)gamma^nu psi equiv j^nu=(rho,bold(j)).
 $
 齐次 Maxwell 方程由 $F^(mu nu)$ 的定义给出。以上对 $A_mu$ 变分时把 $B_mu$ 保持为给定外场。
 
@@ -1542,9 +1549,9 @@ $e_R=e [1-e^2/(12 pi^2) ln(M^2/m^2)]^(1/2)$ 并以实验确定 $e_R$ 后，物�
 
 以 $e^-+mu^- arrow e^-+mu^-$ 为例，NLO 虚图包含真空极化、费米子自能和顶点等修正。真空极化对光子传播子的修正为
 $
-  Delta D_(mu nu)(q) &= D_(mu a)(q) I^(a b)(q) D_(b nu)(q), \
-  I^(a b)(q) &= -integral (d^4 k)/(2 pi)^4 upright("tr")
-    ((i e gamma^a)S_F(k)(i e gamma^b)S_F(k-q)).
+  Delta D_(mu nu)(q) & = D_(mu a)(q) I^(a b)(q) D_(b nu)(q), \
+          I^(a b)(q) & = -integral (d^4 k)/(2 pi)^4 upright("tr")
+                       ((i e gamma^a)S_F(k)(i e gamma^b)S_F(k-q)).
 $
 从单个未化简的积分做紫外幂计数，两个费米子传播子的分子各约为 $k$，分母各约为 $k^2$。加上四维径向积分的测度，
 $
