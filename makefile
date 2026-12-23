@@ -48,6 +48,9 @@ pic/builds/%.pdf: pic/%.typ
 	typst compile $< $@
 
 # 编译每个 HW
+$(BUILD_DIR)/HW/5.pdf $(BUILD_DIR)/HW/5_ans.pdf: HW/figures/5-compton.typ
+$(BUILD_DIR)/HW/5_ans.pdf: HW/figures/5-pair.typ HW/figures/5-hadron.typ HW/figures/5-lepton-scattering.typ
+
 $(BUILD_DIR)/HW/%.pdf: HW/%.typ
 	$(call MKDIR_P,$(dir $@))
 	typst compile $< $@
